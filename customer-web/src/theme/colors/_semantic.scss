@@ -1,0 +1,46 @@
+@use '../variables' as *;
+
+:root {
+  /* Brand */
+  --lx-color-primary: #{$lx-color-primary};
+  --lx-color-primary-hover: #{$lx-color-primary-hover};
+  --lx-color-primary-rgb: 13, 59, 62;
+  --lx-color-secondary: #{$lx-color-secondary};
+  --lx-color-secondary-rgb: 45, 212, 191;
+
+  /* Feedback */
+  --lx-color-success: #{$lx-color-success};
+  --lx-color-success-soft: #dcfce7;
+  --lx-color-danger: #{$lx-color-danger};
+  --lx-color-danger-soft: #fee2e2;
+  --lx-color-warning: #{$lx-color-warning};
+  --lx-color-warning-soft: #fef3c7;
+  --lx-color-info: #{$lx-color-info};
+  --lx-color-info-soft: #e0f2fe;
+
+  /* Surfaces */
+  --lx-color-bg: #{$lx-color-bg};
+  --lx-color-surface: #{$lx-color-surface};
+  --lx-color-border: #{$lx-color-border};
+  --lx-color-border-strong: #b7dad6;
+  --lx-color-overlay: rgba(13, 59, 62, 0.45);
+
+  /* Text */
+  --lx-color-text: #{$lx-color-text};
+  --lx-color-text-secondary: #{$lx-color-text-secondary};
+  --lx-color-text-inverse: #{$lx-color-white};
+  --lx-color-text-disabled: #94a3b8;
+  --lx-color-placeholder: #94a3b8;
+
+  /* Focus */
+  --lx-color-focus-ring: rgba(13, 59, 62, 0.35);
+
+  /* Status (badges / chips) */
+  --lx-status-success: #{$lx-color-success};
+  --lx-status-pending: #{$lx-color-warning};
+  --lx-status-rejected: #{$lx-color-danger};
+  --lx-status-approved: #{$lx-color-success};
+  --lx-status-new: #{$lx-color-info};
+  --lx-status-offer: #{$lx-color-secondary};
+  --lx-status-emi: #{$lx-color-primary};
+}

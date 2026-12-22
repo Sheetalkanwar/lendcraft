@@ -1,0 +1,442 @@
+<app-page-header title="Dealer Details" subtitle="Dealer onboarding profile and verification summary">
+  <button
+    leading
+    pButton
+    type="button"
+    icon="pi pi-arrow-left"
+    label="Back to Dealers"
+    [text]="true"
+    (click)="back()"
+  ></button>
+  @if (dealer() && canEditRecord()) {
+    <button
+      actions
+      pButton
+      type="button"
+      icon="pi pi-pencil"
+      label="Edit Dealer"
+      (click)="edit()"
+    ></button>
+  }
+</app-page-header>
+
+@if (loading()) {
+  <app-branded-loader message="Loading dealer..." />
+} @else if (dealer(); as d) {
+  <div class="detail">
+    <section class="hero">
+      <div class="hero__identity">
+        <div
+          class="avatar avatar--lg"
+          aria-hidden="true"
+          [style.background]="avatarTone(d).bg"
+          [style.color]="avatarTone(d).color"
+        >
+          {{ avatarInitials(d) }}
+        </div>
+        <div class="hero__meta">
+          <div class="hero__badges">
+            <span class="status-chip">
+              <span class="status-chip__label">Form</span>
+              @if (isApprovedLocked()) {
+                <p-tag value="Approved (Locked)" severity="success" />
+              } @else {
+                <app-status-badge [status]="d.formStatus || 'draft'" />
+              }
+            </span>
+                        <span class="status-chip">
+              <span class="status-chip__label">Verification</span>
+              <app-status-badge [status]="d.verificationStatus || 'pending'" />
+              @if (hasKycSubmission()) {
+                @if (d.verificationStatus !== 'approved') {
+                  <button
+                    *appCan="'masters.edit'"
+                    pButton
+                    type="button"
+                    label="Approve"
+                    icon="pi pi-check"
+                    severity="success"
+                    [outlined]="true"
+                    [loading]="savingVerification()"
+                    [disabled]="savingVerification()"
+                    (click)="askUpdateVerification('approved')"
+                  ></button>
+                }
+                @if (d.verificationStatus !== 'rejected') {
+                  <button
+                    *appCan="'masters.edit'"
+                    pButton
+                    type="button"
+                    label="Reject"
+                    icon="pi pi-times"
+                    severity="danger"
+                    [outlined]="true"
+                    [loading]="savingVerification()"
+                    [disabled]="savingVerification()"
+                    (click)="askUpdateVerification('rejected')"
+                  ></button>
+                }
+              }
+            </span>
+            <span class="status-chip">
+              <span class="status-chip__label">Catalog</span>
+              <app-status-badge [status]="d.status === 'active' ? 'active' : 'inactive'" />
+            </span>
+          </div>
+          <h2>{{ d.dealerName }}</h2>
+          @if (isApprovedLocked()) {
+            <p class="hero__lock-hint">This dealer has been approved and can no longer be edited.</p>
+          }
+          <p class="hero__contact">
+            @if (d.mobile) {
+              {{ d.mobile }}
+            }
+            @if (d.mobile && d.email) {
+              ·
+            }
+            @if (d.email) {
+              {{ d.email }}
+            }
+            @if (!d.mobile && !d.email) {
+              Contact details not added yet
+            }
+          </p>
+          <div class="id-row">
+            <span class="id-row__label">Dealer Code</span>
+            <code>{{ d.dealerCode }}</code>
+          </div>
+          @if (hasValue(d.ownerName)) {
+            <p class="hero__owner">Owner · {{ d.ownerName }}</p>
+          } @else {
+            <p class="hero__owner hero__owner--missing">
+              <i class="pi pi-info-circle" aria-hidden="true"></i>
+              Owner name not set
+              @if (canEditRecord()) {
+                —
+                <button type="button" class="link-btn" (click)="edit()">complete profile</button>
+              }
+            </p>
+          }
+        </div>
+      </div>
+
+      <div class="hero__aside">
+        <div class="completion">
+          <div class="completion__head">
+            <span>Profile completion</span>
+            <strong>{{ completion().percent }}%</strong>
+          </div>
+          <div class="completion__bar" role="progressbar" [attr.aria-valuenow]="completion().percent" aria-valuemin="0" aria-valuemax="100">
+            <span [style.width.%]="completion().percent"></span>
+          </div>
+          <p class="completion__meta">{{ completion().filled }} of {{ completion().total }} fields completed</p>
+        </div>
+
+        <dl class="hero__facts">
+          <div>
+            <dt>Branch</dt>
+            <dd>{{ d.branch || d.dealerBranch || 'Not set' }}</dd>
+          </div>
+          <div>
+            <dt>GSTIN</dt>
+            <dd>{{ d.gstNumber || 'Not set' }}</dd>
+          </div>
+          <div>
+            <dt>Payment terms</dt>
+            <dd>{{ d.paymentSettlementTerms || 'Not set' }}</dd>
+          </div>
+          <div>
+            <dt>Settlement cycle</dt>
+            <dd>{{ d.paymentCycle || d.paymentSchedule || 'Not set' }}</dd>
+          </div>
+          <div>
+            <dt>B2B manager</dt>
+            <dd>{{ d.assignedB2BManager || 'Not set' }}</dd>
+          </div>
+          @if (d.createdAt) {
+            <div>
+              <dt>Created</dt>
+              <dd>{{ d.createdAt | date: 'MMM d, y' }}</dd>
+            </div>
+          }
+          @if (d.updatedAt) {
+            <div>
+              <dt>Updated</dt>
+              <dd>{{ d.updatedAt | date: 'MMM d, y' }}</dd>
+            </div>
+          }
+        </dl>
+      </div>
+    </section>
+
+    <div class="detail-grid">
+      <section class="card">
+        <header class="card__head">
+          <div>
+            <h3>Basic Details</h3>
+            <p>Business profile and classification</p>
+          </div>
+          <span class="card__count">{{ filledCount(d, profileFields) }}/{{ profileFields.length }}</span>
+        </header>
+        <dl class="field-list">
+          @for (field of profileFields; track field.key) {
+            <div class="field-row" [class.field-row--empty]="!hasValue(d[field.key])">
+              <dt>{{ field.label }}</dt>
+              <dd>
+                @if (hasValue(d[field.key])) {
+                  {{ fieldValue(d, field.key) }}
+                } @else {
+                  <span class="muted-pill">Not set</span>
+                }
+              </dd>
+            </div>
+          }
+        </dl>
+      </section>
+
+      <section class="card">
+        <header class="card__head">
+          <div>
+            <h3>Contact</h3>
+            <p>Primary communication channels</p>
+          </div>
+          <span class="card__count">{{ filledCount(d, contactFields) }}/{{ contactFields.length }}</span>
+        </header>
+        <dl class="field-list">
+          @for (field of contactFields; track field.key) {
+            <div class="field-row" [class.field-row--empty]="!hasValue(d[field.key])">
+              <dt>{{ field.label }}</dt>
+              <dd>
+                @if (hasValue(d[field.key])) {
+                  {{ fieldValue(d, field.key) }}
+                } @else {
+                  <span class="muted-pill">Not set</span>
+                }
+              </dd>
+            </div>
+          }
+        </dl>
+      </section>
+
+      <section class="card">
+        <header class="card__head">
+          <div>
+            <h3>Tax Information</h3>
+            <p>GSTIN used on product dealer mapping</p>
+          </div>
+          <span class="card__count">{{ filledCount(d, taxFields) }}/{{ taxFields.length }}</span>
+        </header>
+        <dl class="field-list">
+          @for (field of taxFields; track field.key) {
+            <div class="field-row" [class.field-row--empty]="!hasValue(d[field.key])">
+              <dt>{{ field.label }}</dt>
+              <dd>
+                @if (hasValue(d[field.key])) {
+                  {{ fieldValue(d, field.key) }}
+                } @else {
+                  <span class="muted-pill">Not set</span>
+                }
+              </dd>
+            </div>
+          }
+        </dl>
+      </section>
+
+      <section class="card card--wide">
+        <header class="card__head">
+          <div>
+            <h3>Address &amp; Service Area</h3>
+            <p>Shop location and delivery coverage</p>
+          </div>
+          <span class="card__count">{{ filledCount(d, addressFields) }}/{{ addressFields.length }}</span>
+        </header>
+        <dl class="field-list field-list--2col">
+          @for (field of addressFields; track field.key) {
+            <div class="field-row" [class.field-row--empty]="!hasValue(d[field.key])">
+              <dt>{{ field.label }}</dt>
+              <dd>
+                @if (hasValue(d[field.key])) {
+                  {{ fieldValue(d, field.key) }}
+                } @else {
+                  <span class="muted-pill">Not set</span>
+                }
+              </dd>
+            </div>
+          }
+        </dl>
+      </section>
+
+      <section class="card">
+        <header class="card__head">
+          <div>
+            <h3>Dispatch Information</h3>
+            <p>Warehouse / dispatch location mapped to products</p>
+          </div>
+          <span class="card__count">{{ filledCount(d, dispatchFields) }}/{{ dispatchFields.length }}</span>
+        </header>
+        <dl class="field-list">
+          @for (field of dispatchFields; track field.key) {
+            <div class="field-row" [class.field-row--empty]="!hasValue(d[field.key])">
+              <dt>{{ field.label }}</dt>
+              <dd>
+                @if (hasValue(d[field.key])) {
+                  {{ fieldValue(d, field.key) }}
+                } @else {
+                  <span class="muted-pill">Not set</span>
+                }
+              </dd>
+            </div>
+          }
+        </dl>
+      </section>
+
+      <section class="card">
+        <header class="card__head">
+          <div>
+            <h3>Payment &amp; Settlement</h3>
+            <p>Payment terms, settlement, hold, and incentive</p>
+          </div>
+          <span class="card__count">{{ filledCount(d, commercialFields) }}/{{ commercialFields.length }}</span>
+        </header>
+        <dl class="field-list">
+          @for (field of commercialFields; track field.key) {
+            <div class="field-row" [class.field-row--empty]="!hasValue(d[field.key])">
+              <dt>{{ field.label }}</dt>
+              <dd>
+                @if (hasValue(d[field.key])) {
+                  {{ fieldValue(d, field.key) }}
+                } @else {
+                  <span class="muted-pill">Not set</span>
+                }
+              </dd>
+            </div>
+          }
+        </dl>
+      </section>
+
+      <section class="card">
+        <header class="card__head">
+          <div>
+            <h3>Created By</h3>
+            <p>Onboarding initiator</p>
+          </div>
+          <span class="card__count">{{ filledCount(d, creatorFields) }}/{{ creatorFields.length }}</span>
+        </header>
+        <dl class="field-list">
+          @for (field of creatorFields; track field.key) {
+            <div class="field-row" [class.field-row--empty]="!hasValue(d[field.key])">
+              <dt>{{ field.label }}</dt>
+              <dd>
+                @if (hasValue(d[field.key])) {
+                  {{ fieldValue(d, field.key) }}
+                } @else {
+                  <span class="muted-pill">Not set</span>
+                }
+              </dd>
+            </div>
+          }
+        </dl>
+      </section>
+
+      <section class="card card--wide">
+        <header class="card__head">
+          <div>
+            <h3>Documents</h3>
+            <p>Uploaded verification files</p>
+          </div>
+          <span class="card__count">{{ filledCount(d, documentFields) }}/{{ documentFields.length }}</span>
+        </header>
+        <dl class="field-list field-list--2col">
+          @for (field of documentFields; track field.key) {
+            <div class="field-row" [class.field-row--empty]="!hasValue(d[field.key])">
+              <dt>{{ field.label }}</dt>
+              <dd>
+                @if (hasValue(d[field.key])) {
+                  @if (isUrl(fieldValue(d, field.key))) {
+                    <a class="doc-link" [href]="fieldValue(d, field.key)" target="_blank" rel="noopener noreferrer">
+                      View document <i class="pi pi-external-link" aria-hidden="true"></i>
+                    </a>
+                  } @else {
+                    <span class="doc-ref">{{ fieldValue(d, field.key) }}</span>
+                  }
+                } @else {
+                  <span class="muted-pill">Not uploaded</span>
+                }
+              </dd>
+            </div>
+          }
+        </dl>
+      </section>
+    </div>
+  </div>
+}
+
+
+<p-dialog
+  [visible]="!!verificationConfirmTarget()"
+  [modal]="true"
+  [draggable]="false"
+  [closable]="!savingVerification()"
+  [closeOnEscape]="!savingVerification()"
+  [dismissableMask]="!savingVerification()"
+  appendTo="body"
+  styleClass="admin-dialog"
+  [style]="{ width: 'min(440px, calc(100vw - 2rem))' }"
+  (visibleChange)="!$event && cancelUpdateVerification()"
+>
+  <ng-template pTemplate="header">
+    <span>{{ verificationConfirmTarget() === 'approved' ? 'Approve Dealer KYC?' : 'Reject Dealer KYC?' }}</span>
+  </ng-template>
+
+  @if (dealer(); as d) {
+    <p>
+      Are you sure you want to mark
+      <strong>{{ d.dealerName || d.dealerCode }}</strong>'s KYC as
+      <strong>{{ verificationConfirmTarget() === 'approved' ? 'Approved' : 'Rejected' }}</strong>?
+    </p>
+
+    <ul class="kyc-check-list">
+      <li [attr.data-ok]="hasValue(d.panCard)">
+        <i class="pi" [class]="hasValue(d.panCard) ? 'pi-check-circle' : 'pi-times-circle'" aria-hidden="true"></i>
+        PAN Card {{ hasValue(d.panCard) ? 'uploaded' : 'not uploaded' }}
+      </li>
+      <li [attr.data-ok]="hasValue(d.ownerAadhaar)">
+        <i class="pi" [class]="hasValue(d.ownerAadhaar) ? 'pi-check-circle' : 'pi-times-circle'" aria-hidden="true"></i>
+        Owner Aadhaar {{ hasValue(d.ownerAadhaar) ? 'uploaded' : 'not uploaded' }}
+      </li>
+      <li [attr.data-ok]="hasValue(d.gstCertificate)">
+        <i class="pi" [class]="hasValue(d.gstCertificate) ? 'pi-check-circle' : 'pi-times-circle'" aria-hidden="true"></i>
+        GST Certificate {{ hasValue(d.gstCertificate) ? 'uploaded' : 'not uploaded' }}
+      </li>
+    </ul>
+
+    @if (verificationConfirmTarget() === 'approved' && completion().percent < 100) {
+      <div class="kyc-warning">
+        <i class="pi pi-exclamation-triangle" aria-hidden="true"></i>
+        Profile is only {{ completion().percent }}% complete. Review the remaining fields before approving
+        if they're relevant to this dealer.
+      </div>
+    }
+  }
+
+  <ng-template pTemplate="footer">
+    <button
+      pButton
+      type="button"
+      label="Cancel"
+      severity="secondary"
+      [outlined]="true"
+      [disabled]="savingVerification()"
+      (click)="cancelUpdateVerification()"
+    ></button>
+    <button
+      pButton
+      type="button"
+      [label]="verificationConfirmTarget() === 'approved' ? 'Approve' : 'Reject'"
+      [severity]="verificationConfirmTarget() === 'approved' ? 'success' : 'danger'"
+      [loading]="savingVerification()"
+      [disabled]="savingVerification()"
+      (click)="confirmUpdateVerification()"
+    ></button>
+  </ng-template>
+</p-dialog>

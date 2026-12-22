@@ -1,0 +1,1558 @@
+{
+  "tableCount": 68,
+  "inventory": {
+    "aadhaarVerification": {
+      "exists": true,
+      "count": 2,
+      "columns": [
+        "aadhaarHash",
+        "aadhaarNumberMasked",
+        "attemptCount",
+        "createdAt",
+        "id",
+        "otp",
+        "otpExpiresAt",
+        "resendCount",
+        "updatedAt",
+        "userId",
+        "verificationStatus",
+        "verifiedAt"
+      ],
+      "sampleIds": [
+        "demo-aadhaar-0001",
+        "309791dc-0b28-4056-8b4f-74cccc39731b"
+      ],
+      "sampleKeys": [
+        "aadhaarHash",
+        "aadhaarNumberMasked",
+        "attemptCount",
+        "createdAt",
+        "id",
+        "otp",
+        "otpExpiresAt",
+        "resendCount",
+        "updatedAt",
+        "userId",
+        "verificationStatus",
+        "verifiedAt"
+      ]
+    },
+    "aadhaarverification": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "addresses": {
+      "exists": true,
+      "count": 23,
+      "columns": [
+        "addressType",
+        "city",
+        "createdAt",
+        "fullAddress",
+        "house_number",
+        "id",
+        "is_default",
+        "label",
+        "landmark",
+        "pincode",
+        "profileId",
+        "state",
+        "street",
+        "updatedAt",
+        "userId"
+      ],
+      "sampleIds": [
+        "b2bfa6c6-18b1-4677-8862-d95f95f61308",
+        "5a6e7bcf-c954-4be5-8af5-a688713f6f6b",
+        "68996e86-6db0-46af-8255-5d82a8edb42e"
+      ],
+      "sampleKeys": [
+        "addressType",
+        "city",
+        "createdAt",
+        "fullAddress",
+        "house_number",
+        "id",
+        "is_default",
+        "label",
+        "landmark",
+        "pincode",
+        "profileId",
+        "state",
+        "street",
+        "updatedAt",
+        "userId"
+      ]
+    },
+    "audit_log": {
+      "exists": true,
+      "count": 766,
+      "columns": [
+        "action",
+        "changes",
+        "createdAt",
+        "entityId",
+        "entityType",
+        "id",
+        "updatedAt",
+        "userId"
+      ],
+      "sampleIds": [
+        "id_1786010715824_42lts3",
+        "id_1786010751001_n3d781",
+        "id_1786010905168_qh6fhp"
+      ],
+      "sampleKeys": [
+        "action",
+        "changes",
+        "createdAt",
+        "entityId",
+        "entityType",
+        "id",
+        "updatedAt",
+        "userId"
+      ]
+    },
+    "autopayMandate": {
+      "exists": true,
+      "count": 2,
+      "columns": [
+        "bankName",
+        "createdAt",
+        "frequency",
+        "id",
+        "loanAccountId",
+        "mandateId",
+        "mandateReference",
+        "maximumDebitAmount",
+        "nextDebitDate",
+        "paymentMethod",
+        "provider",
+        "status",
+        "updatedAt",
+        "upiId",
+        "userId"
+      ],
+      "sampleIds": [
+        "2d20f00d-7394-4950-9eb6-28317346de2e",
+        "8b0d9ed5-1082-406c-bea1-9656be240f93"
+      ],
+      "sampleKeys": [
+        "bankName",
+        "createdAt",
+        "frequency",
+        "id",
+        "loanAccountId",
+        "mandateId",
+        "mandateReference",
+        "maximumDebitAmount",
+        "nextDebitDate",
+        "paymentMethod",
+        "provider",
+        "status",
+        "updatedAt",
+        "upiId",
+        "userId"
+      ]
+    },
+    "autopaymandate": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "bankVerification": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "bank_accounts": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "bankverification": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "banners": {
+      "exists": true,
+      "count": 4,
+      "columns": [
+        "badgeText",
+        "createdAt",
+        "id",
+        "image_url",
+        "link",
+        "sort_order",
+        "status",
+        "subtitle",
+        "title"
+      ],
+      "sampleIds": [
+        "e8cb84c0-4903-48a6-acde-1b1f9dbd0713",
+        "e9dc8154-3afd-4241-a7fd-c1c74548c29b",
+        "8a591d97-08ab-4ddc-a6cf-9bb004b9eb43"
+      ],
+      "sampleKeys": [
+        "badgeText",
+        "createdAt",
+        "id",
+        "image_url",
+        "link",
+        "sort_order",
+        "status",
+        "subtitle",
+        "title"
+      ]
+    },
+    "branches": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "brands": {
+      "exists": true,
+      "count": 4,
+      "columns": [
+        "id",
+        "logo",
+        "name",
+        "status"
+      ],
+      "sampleIds": [
+        "brand-apple",
+        "brand-dell",
+        "brand-samsung"
+      ],
+      "sampleKeys": [
+        "id",
+        "logo",
+        "name",
+        "status"
+      ]
+    },
+    "cart_items": {
+      "exists": true,
+      "count": 2,
+      "columns": [
+        "created_at",
+        "id",
+        "product_id",
+        "quantity",
+        "updatedAt",
+        "user_id"
+      ],
+      "sampleIds": [
+        "babc7b82-9948-4233-a87a-34650ff81c3c",
+        "18b5c814-7aae-4eda-ba7c-8e7d3b8265fb"
+      ],
+      "sampleKeys": [
+        "created_at",
+        "id",
+        "product_id",
+        "quantity",
+        "updatedAt",
+        "user_id"
+      ]
+    },
+    "categories": {
+      "exists": true,
+      "count": 6,
+      "columns": [
+        "bgColor",
+        "color",
+        "createdAt",
+        "description",
+        "icon",
+        "id",
+        "name",
+        "sortOrder",
+        "status"
+      ],
+      "sampleIds": [
+        "693363f6-58b0-4650-81e0-39a05ecc002f",
+        "71027c76-a697-4d75-956e-a9ee0f4ddc52",
+        "0272607c-460a-4e1b-9ad6-d32960f95a43"
+      ],
+      "sampleKeys": [
+        "bgColor",
+        "color",
+        "createdAt",
+        "description",
+        "icon",
+        "id",
+        "name",
+        "sortOrder",
+        "status"
+      ]
+    },
+    "checkoutSession": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "customerVerification": {
+      "exists": true,
+      "count": 5,
+      "columns": [
+        "aadhaarVerified",
+        "bankVerified",
+        "cibilScore",
+        "createdAt",
+        "id",
+        "mobileVerified",
+        "panVerified",
+        "updatedAt",
+        "userId",
+        "verificationStatus"
+      ],
+      "sampleIds": [
+        "demo-cv-0001",
+        "63c3d1ff-1dcf-4258-8ba7-8a1fbf410792",
+        "id_1786100839578_lx5w4f"
+      ],
+      "sampleKeys": [
+        "aadhaarVerified",
+        "bankVerified",
+        "cibilScore",
+        "createdAt",
+        "id",
+        "mobileVerified",
+        "panVerified",
+        "updatedAt",
+        "userId",
+        "verificationStatus"
+      ]
+    },
+    "customer_kyc": {
+      "exists": true,
+      "count": 5,
+      "columns": [
+        "aadharRawData",
+        "aadharVerified",
+        "aadhar_number",
+        "address",
+        "cibil_score",
+        "createdAt",
+        "dob",
+        "experianRawData",
+        "fullName",
+        "gender",
+        "id",
+        "panNumber",
+        "pan_verified",
+        "updatedAt",
+        "userId"
+      ],
+      "sampleIds": [
+        "id_1786016265314_76209x",
+        "4b11dbc5-ad2b-4150-80d4-b9ebbaa81126",
+        "id_1786105186728_bgcjnn"
+      ],
+      "sampleKeys": [
+        "aadharRawData",
+        "aadharVerified",
+        "aadhar_number",
+        "address",
+        "cibil_score",
+        "createdAt",
+        "dob",
+        "experianRawData",
+        "fullName",
+        "gender",
+        "id",
+        "panNumber",
+        "pan_verified",
+        "updatedAt",
+        "userId"
+      ]
+    },
+    "customerverification": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "dealers": {
+      "exists": true,
+      "count": 2,
+      "columns": [
+        "branch",
+        "created_at",
+        "dealerCode",
+        "dealerName",
+        "dealer_address",
+        "dealer_code",
+        "dealer_mobile",
+        "dealer_name",
+        "email",
+        "gst_number",
+        "id",
+        "mobile",
+        "status",
+        "updated_at"
+      ],
+      "sampleIds": [
+        "dlr-andheri-01",
+        "dlr-bangalore-01"
+      ],
+      "sampleKeys": [
+        "branch",
+        "created_at",
+        "dealerCode",
+        "dealerName",
+        "dealer_address",
+        "dealer_code",
+        "dealer_mobile",
+        "dealer_name",
+        "email",
+        "gst_number",
+        "id",
+        "mobile",
+        "status",
+        "updated_at"
+      ]
+    },
+    "delivery_partners": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "delivery_zones": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "digilocker_reports": {
+      "exists": true,
+      "count": 10,
+      "columns": [
+        "careOf",
+        "clientId",
+        "createdAt",
+        "dob",
+        "father_name",
+        "fullAddress",
+        "gender",
+        "id",
+        "masked_aadhaar",
+        "name",
+        "profileId",
+        "profileImage",
+        "rawData",
+        "updatedAt",
+        "xml_url",
+        "yob",
+        "zip"
+      ],
+      "sampleIds": [
+        "id_1786016223353_022lx8",
+        "id_1786100796335_9kzpsk",
+        "id_1786100841179_hi47nt"
+      ],
+      "sampleKeys": [
+        "careOf",
+        "clientId",
+        "createdAt",
+        "dob",
+        "father_name",
+        "fullAddress",
+        "gender",
+        "id",
+        "masked_aadhaar",
+        "name",
+        "profileId",
+        "profileImage",
+        "rawData",
+        "updatedAt",
+        "xml_url",
+        "yob",
+        "zip"
+      ]
+    },
+    "emiApplication": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "emiDetail": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "emi_applications": {
+      "exists": true,
+      "count": 2,
+      "columns": [
+        "adminRemarks",
+        "applicationNumber",
+        "approvedAmount",
+        "approvedDownPayment",
+        "approvedTenure",
+        "createdAt",
+        "estimatedMonthlyEmi",
+        "id",
+        "interestRate",
+        "monthlyEmi",
+        "offerAcceptedAt",
+        "offerDeclinedAt",
+        "processingFee",
+        "productId",
+        "productName",
+        "rejectionReason",
+        "requestedAmount",
+        "requestedDownPayment",
+        "requestedTenure",
+        "reviewedAt",
+        "sellingPrice",
+        "status",
+        "submittedAt",
+        "termsModifiedAt",
+        "updatedAt",
+        "userId"
+      ],
+      "sampleIds": [
+        "108f822c-48c8-4aa4-810f-29cc06debce6",
+        "83773f16-6dea-47c5-8ce4-f699fc718345"
+      ],
+      "sampleKeys": [
+        "adminRemarks",
+        "applicationNumber",
+        "approvedAmount",
+        "approvedDownPayment",
+        "approvedTenure",
+        "createdAt",
+        "estimatedMonthlyEmi",
+        "id",
+        "interestRate",
+        "monthlyEmi",
+        "offerAcceptedAt",
+        "offerDeclinedAt",
+        "processingFee",
+        "productId",
+        "productName",
+        "rejectionReason",
+        "requestedAmount",
+        "requestedDownPayment",
+        "requestedTenure",
+        "reviewedAt",
+        "sellingPrice",
+        "status",
+        "submittedAt",
+        "termsModifiedAt",
+        "updatedAt",
+        "userId"
+      ]
+    },
+    "emi_details": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "emi_schedules": {
+      "exists": true,
+      "count": 22,
+      "columns": [
+        "createdAt",
+        "dueDate",
+        "emiAmount",
+        "emiNumber",
+        "id",
+        "interestAmount",
+        "loanAccountId",
+        "paidAt",
+        "paymentStatus",
+        "principalAmount",
+        "remainingBalance",
+        "updatedAt"
+      ],
+      "sampleIds": [
+        "900f5cc4-6de7-41ea-b2af-f739d9033aed",
+        "ad912575-ef50-483c-a5e8-e0495297ad11",
+        "c67c1a2e-eed7-4b0f-b8c1-574761d64cec"
+      ],
+      "sampleKeys": [
+        "createdAt",
+        "dueDate",
+        "emiAmount",
+        "emiNumber",
+        "id",
+        "interestAmount",
+        "loanAccountId",
+        "paidAt",
+        "paymentStatus",
+        "principalAmount",
+        "remainingBalance",
+        "updatedAt"
+      ]
+    },
+    "emiapplication": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "experian_reports": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "fi_cases": {
+      "exists": true,
+      "count": 3,
+      "columns": [
+        "applicationId",
+        "assignedDate",
+        "assignedExecutive",
+        "createdAt",
+        "customerName",
+        "gpsLocation",
+        "id",
+        "mobile",
+        "photoCount",
+        "productName",
+        "remarks",
+        "status",
+        "updatedAt",
+        "userId"
+      ],
+      "sampleIds": [
+        "id_1786058665479_b70r7p",
+        "a25faf2c-26dc-42a0-af1d-afb764df714d",
+        "2fb40cda-dc10-4a39-929f-d7f082989306"
+      ],
+      "sampleKeys": [
+        "applicationId",
+        "assignedDate",
+        "assignedExecutive",
+        "createdAt",
+        "customerName",
+        "gpsLocation",
+        "id",
+        "mobile",
+        "photoCount",
+        "productName",
+        "remarks",
+        "status",
+        "updatedAt",
+        "userId"
+      ]
+    },
+    "general_applications": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "job_applications": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "job_openings": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "loanAccount": {
+      "exists": true,
+      "count": 3,
+      "columns": [
+        "applicationId",
+        "createdAt",
+        "emiAmount",
+        "id",
+        "interestRate",
+        "loanAccountNumber",
+        "loanAmount",
+        "loanEndDate",
+        "loanStartDate",
+        "loanStatus",
+        "loanTenure",
+        "nextEmiDueDate",
+        "outstandingAmount",
+        "paidAmount",
+        "processingFee",
+        "productId",
+        "totalInterest",
+        "totalPayable",
+        "updatedAt",
+        "userId"
+      ],
+      "sampleIds": [
+        "e5df1dd3-77c3-4e2e-ae83-24377fb17fbe",
+        "id_1786053042397_aky1of",
+        "demo-loan-active-0001"
+      ],
+      "sampleKeys": [
+        "applicationId",
+        "createdAt",
+        "emiAmount",
+        "id",
+        "interestRate",
+        "loanAccountNumber",
+        "loanAmount",
+        "loanEndDate",
+        "loanStartDate",
+        "loanStatus",
+        "loanTenure",
+        "nextEmiDueDate",
+        "outstandingAmount",
+        "paidAmount",
+        "processingFee",
+        "productId",
+        "totalInterest",
+        "totalPayable",
+        "updatedAt",
+        "userId"
+      ]
+    },
+    "loan_accounts": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "loanaccount": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "manufacturers": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "mobileVerification": {
+      "exists": true,
+      "count": 2,
+      "columns": [
+        "createdAt",
+        "expiresAt",
+        "id",
+        "isUsed",
+        "isVerified",
+        "mobile",
+        "otp",
+        "purpose",
+        "updatedAt",
+        "userId"
+      ],
+      "sampleIds": [
+        "demo-mobile-0001",
+        "0c70bfd1-3a9d-4974-b91b-de0f4dcf2a67"
+      ],
+      "sampleKeys": [
+        "createdAt",
+        "expiresAt",
+        "id",
+        "isUsed",
+        "isVerified",
+        "mobile",
+        "otp",
+        "purpose",
+        "updatedAt",
+        "userId"
+      ]
+    },
+    "mobileverification": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "notification": {
+      "exists": true,
+      "count": 77,
+      "columns": [
+        "archived",
+        "category",
+        "createdAt",
+        "id",
+        "isRead",
+        "message",
+        "metadata",
+        "priority",
+        "title",
+        "type",
+        "updatedAt",
+        "userId"
+      ],
+      "sampleIds": [
+        "id_1786053012906_hgy0pt",
+        "id_1786053016431_oniyc3",
+        "id_1786053042413_7pfs24"
+      ],
+      "sampleKeys": [
+        "archived",
+        "category",
+        "createdAt",
+        "id",
+        "isRead",
+        "message",
+        "metadata",
+        "priority",
+        "title",
+        "type",
+        "updatedAt",
+        "userId"
+      ]
+    },
+    "notifications": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "orderTracking": {
+      "exists": true,
+      "count": 8,
+      "columns": [
+        "createdAt",
+        "id",
+        "location",
+        "note",
+        "orderId",
+        "remarks",
+        "status",
+        "trackedAt",
+        "updatedBy"
+      ],
+      "sampleIds": [
+        "fd9ab9eb-9922-437e-b186-84092f73c0ef",
+        "3c0940e1-7c16-4b82-b4ef-c11c06261321",
+        "da5a36ad-aef2-4bd9-98ea-ee895f8c496e"
+      ],
+      "sampleKeys": [
+        "createdAt",
+        "id",
+        "location",
+        "note",
+        "orderId",
+        "remarks",
+        "status",
+        "trackedAt",
+        "updatedBy"
+      ]
+    },
+    "order_items": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "orders": {
+      "exists": true,
+      "count": 38,
+      "columns": [
+        "addressId",
+        "applicationId",
+        "courierPartner",
+        "createdAt",
+        "deliveryAddress",
+        "estimatedDeliveryDate",
+        "id",
+        "items",
+        "notes",
+        "orderNumber",
+        "orderStatus",
+        "paymentMethod",
+        "paymentTransactionId",
+        "payment_status",
+        "productId",
+        "profileId",
+        "quantity",
+        "status",
+        "subtotal",
+        "total",
+        "totalAmount",
+        "trackingNumber",
+        "updatedAt",
+        "userId",
+        "warehouse"
+      ],
+      "sampleIds": [
+        "efc39464-526a-4f52-9d2a-05cd785c5b34",
+        "9b2f6336-edc8-450d-a7ef-2770cdb1d6f7",
+        "8a745594-7843-4251-9162-e0d8243cb9ef"
+      ],
+      "sampleKeys": [
+        "addressId",
+        "applicationId",
+        "courierPartner",
+        "createdAt",
+        "deliveryAddress",
+        "estimatedDeliveryDate",
+        "id",
+        "items",
+        "notes",
+        "orderNumber",
+        "orderStatus",
+        "paymentMethod",
+        "paymentTransactionId",
+        "payment_status",
+        "productId",
+        "profileId",
+        "quantity",
+        "status",
+        "subtotal",
+        "total",
+        "totalAmount",
+        "trackingNumber",
+        "updatedAt",
+        "userId",
+        "warehouse"
+      ]
+    },
+    "ordertracking": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "panVerification": {
+      "exists": true,
+      "count": 2,
+      "columns": [
+        "createdAt",
+        "dateOfBirth",
+        "fullName",
+        "id",
+        "panHash",
+        "panNumberMasked",
+        "status",
+        "userId",
+        "verifiedAt"
+      ],
+      "sampleIds": [
+        "demo-pan-0001",
+        "7d2f2a11-4caa-4395-87c6-469ceb0dd5b4"
+      ],
+      "sampleKeys": [
+        "createdAt",
+        "dateOfBirth",
+        "fullName",
+        "id",
+        "panHash",
+        "panNumberMasked",
+        "status",
+        "userId",
+        "verifiedAt"
+      ]
+    },
+    "pan_verifications": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "panverification": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "paymentTransaction": {
+      "exists": true,
+      "count": 5,
+      "columns": [
+        "amount",
+        "applicationId",
+        "createdAt",
+        "currency",
+        "id",
+        "orderNumber",
+        "paymentStatus",
+        "paymentType",
+        "razorpayOrderId",
+        "razorpayPaymentId",
+        "razorpaySignature",
+        "updatedAt",
+        "userId"
+      ],
+      "sampleIds": [
+        "a919e143-56ad-4b52-80c8-bd3ec639e007",
+        "4b19b36a-6ad2-4a6b-81da-6ad6e4842e99",
+        "8925aa5d-37e3-4ff1-859a-bc9b362df354"
+      ],
+      "sampleKeys": [
+        "amount",
+        "applicationId",
+        "createdAt",
+        "currency",
+        "id",
+        "orderNumber",
+        "paymentStatus",
+        "paymentType",
+        "razorpayOrderId",
+        "razorpayPaymentId",
+        "razorpaySignature",
+        "updatedAt",
+        "userId"
+      ]
+    },
+    "paymenttransaction": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "pincodes": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "product_emi_plans": {
+      "exists": true,
+      "count": 3,
+      "columns": [
+        "createdAt",
+        "customerVisibility",
+        "deliveryCharge",
+        "downPayment",
+        "id",
+        "minEligibilityAmount",
+        "months",
+        "planName",
+        "productId",
+        "serviceCharge",
+        "updatedAt"
+      ],
+      "sampleIds": [
+        "plan-s24-6m",
+        "plan-s24-12m",
+        "plan-tv-6m"
+      ],
+      "sampleKeys": [
+        "createdAt",
+        "customerVisibility",
+        "deliveryCharge",
+        "downPayment",
+        "id",
+        "minEligibilityAmount",
+        "months",
+        "planName",
+        "productId",
+        "serviceCharge",
+        "updatedAt"
+      ]
+    },
+    "product_reviews": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "products": {
+      "exists": true,
+      "count": 1,
+      "columns": [
+        "amazonPrice",
+        "availableStock",
+        "barcode",
+        "boxContents",
+        "brand",
+        "cashPurchase",
+        "categoryId",
+        "childCategoryId",
+        "colourSizeVariant",
+        "countryOfOrigin",
+        "createdAt",
+        "defaultDownPaymentPercent",
+        "deliveryChargeMethod",
+        "deliveryCharges",
+        "deliveryCode",
+        "deliveryConfirmationOtp",
+        "deliveryDays",
+        "deliveryPartner",
+        "deliveryZone",
+        "description",
+        "discount",
+        "dispatchSla",
+        "documentationCharge",
+        "downPaymentEditableAtApproval",
+        "eligiblePinCodes",
+        "emiAvailable",
+        "expressDelivery",
+        "featured",
+        "features",
+        "firstEmiDueAfter",
+        "flipkartPrice",
+        "galleryImages",
+        "gracePeriod",
+        "gst",
+        "gstAmount",
+        "height",
+        "hsnCode",
+        "id",
+        "image",
+        "installationCharge",
+        "installationRequired",
+        "invoiceSetting",
+        "keywords",
+        "landingCost",
+        "length",
+        "manufacturer",
+        "margin",
+        "marketLowestPrice",
+        "maxDownPayment",
+        "maxQuantityPerCustomer",
+        "maximumDiscountAllowed",
+        "maximumQuantity",
+        "metaDescription",
+        "metaTitle",
+        "minCustomerDownPayment",
+        "minOrderQuantity",
+        "minimumCustomerAge",
+        "minimumQuantity",
+        "modelNumber",
+        "mrp",
+        "name",
+        "openingStock",
+        "otherWebsitePrice",
+        "price",
+        "priceCheckedBy",
+        "priceCheckedDate",
+        "priceMatchAllowed",
+        "productCondition",
+        "productType",
+        "productVideoUrl",
+        "purchasePrice",
+        "recommended",
+        "replacementDays",
+        "replacementWindow",
+        "requiresFieldVerification",
+        "requiresSerialImeiCapture",
+        "reservedStock",
+        "selectedEmiPlanId",
+        "serialImeiCaptureAtDelivery",
+        "serialImeiTracking",
+        "serviceChargeMethod",
+        "shortDescription",
+        "sku",
+        "slug",
+        "specifications",
+        "status",
+        "stock",
+        "subCategoryId",
+        "trackInventory",
+        "trending",
+        "updatedAt",
+        "verificationCharge",
+        "warehouseId",
+        "warranty",
+        "weight",
+        "width",
+        "wizardData"
+      ],
+      "sampleIds": [
+        "64191ec0-b3c0-4bc3-a3c8-20571b31cba7"
+      ],
+      "sampleKeys": [
+        "amazonPrice",
+        "availableStock",
+        "barcode",
+        "boxContents",
+        "brand",
+        "cashPurchase",
+        "categoryId",
+        "childCategoryId",
+        "colourSizeVariant",
+        "countryOfOrigin",
+        "createdAt",
+        "defaultDownPaymentPercent",
+        "deliveryChargeMethod",
+        "deliveryCharges",
+        "deliveryCode",
+        "deliveryConfirmationOtp",
+        "deliveryDays",
+        "deliveryPartner",
+        "deliveryZone",
+        "description",
+        "discount",
+        "dispatchSla",
+        "documentationCharge",
+        "downPaymentEditableAtApproval",
+        "eligiblePinCodes",
+        "emiAvailable",
+        "expressDelivery",
+        "featured",
+        "features",
+        "firstEmiDueAfter",
+        "flipkartPrice",
+        "galleryImages",
+        "gracePeriod",
+        "gst",
+        "gstAmount",
+        "height",
+        "hsnCode",
+        "id",
+        "image",
+        "installationCharge",
+        "installationRequired",
+        "invoiceSetting",
+        "keywords",
+        "landingCost",
+        "length",
+        "manufacturer",
+        "margin",
+        "marketLowestPrice",
+        "maxDownPayment",
+        "maxQuantityPerCustomer",
+        "maximumDiscountAllowed",
+        "maximumQuantity",
+        "metaDescription",
+        "metaTitle",
+        "minCustomerDownPayment",
+        "minOrderQuantity",
+        "minimumCustomerAge",
+        "minimumQuantity",
+        "modelNumber",
+        "mrp",
+        "name",
+        "openingStock",
+        "otherWebsitePrice",
+        "price",
+        "priceCheckedBy",
+        "priceCheckedDate",
+        "priceMatchAllowed",
+        "productCondition",
+        "productType",
+        "productVideoUrl",
+        "purchasePrice",
+        "recommended",
+        "replacementDays",
+        "replacementWindow",
+        "requiresFieldVerification",
+        "requiresSerialImeiCapture",
+        "reservedStock",
+        "selectedEmiPlanId",
+        "serialImeiCaptureAtDelivery",
+        "serialImeiTracking",
+        "serviceChargeMethod",
+        "shortDescription",
+        "sku",
+        "slug",
+        "specifications",
+        "status",
+        "stock",
+        "subCategoryId",
+        "trackInventory",
+        "trending",
+        "updatedAt",
+        "verificationCharge",
+        "warehouseId",
+        "warranty",
+        "weight",
+        "width",
+        "wizardData"
+      ]
+    },
+    "profiles": {
+      "exists": true,
+      "count": 56,
+      "columns": [
+        "branches",
+        "createdAt",
+        "dob",
+        "email",
+        "fullName",
+        "gender",
+        "id",
+        "kyc_status",
+        "mobile_number",
+        "pincodes",
+        "updatedAt"
+      ],
+      "sampleIds": [
+        "8271efea-d16c-474d-92e1-7d69f63bc352",
+        "39df7077-090e-4de2-9c0d-bdf14b0f6726",
+        "965972c5-29ec-4558-bfaa-da2c6e398fe6"
+      ],
+      "sampleKeys": [
+        "branches",
+        "createdAt",
+        "dob",
+        "email",
+        "fullName",
+        "gender",
+        "id",
+        "kyc_status",
+        "mobile_number",
+        "pincodes",
+        "updatedAt"
+      ]
+    },
+    "reviews": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "roles": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "sub_categories": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "suppliers": {
+      "exists": true,
+      "count": 2,
+      "columns": [
+        "address",
+        "code",
+        "contact",
+        "contact_person",
+        "created_at",
+        "email",
+        "gst_number",
+        "id",
+        "name",
+        "phone",
+        "status",
+        "updated_at"
+      ],
+      "sampleIds": [
+        "sup-mumbai-01",
+        "sup-delhi-01"
+      ],
+      "sampleKeys": [
+        "address",
+        "code",
+        "contact",
+        "contact_person",
+        "created_at",
+        "email",
+        "gst_number",
+        "id",
+        "name",
+        "phone",
+        "status",
+        "updated_at"
+      ]
+    },
+    "supportTicket": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "support_tickets": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "supportticket": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "userAddress": {
+      "exists": true,
+      "count": 1,
+      "columns": [
+        "address",
+        "addressLine1",
+        "addressLine2",
+        "addressType",
+        "city",
+        "country",
+        "createdAt",
+        "id",
+        "isDefault",
+        "landmark",
+        "pincode",
+        "profileId",
+        "state",
+        "type",
+        "updatedAt",
+        "userId"
+      ],
+      "sampleIds": [
+        "demo-addr-0001"
+      ],
+      "sampleKeys": [
+        "address",
+        "addressLine1",
+        "addressLine2",
+        "addressType",
+        "city",
+        "country",
+        "createdAt",
+        "id",
+        "isDefault",
+        "landmark",
+        "pincode",
+        "profileId",
+        "state",
+        "type",
+        "updatedAt",
+        "userId"
+      ]
+    },
+    "useraddress": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "users": {
+      "exists": true,
+      "count": 20,
+      "columns": [
+        "created_at",
+        "email",
+        "encryptedPassword",
+        "id",
+        "password",
+        "phone",
+        "role",
+        "updatedAt",
+        "updated_at"
+      ],
+      "sampleIds": [
+        "bff8858a-46d2-4e6c-98b1-e4ba92e76fcc",
+        "be314028-a588-42ae-bea4-00ee987f0bfd",
+        "61e73d1f-bb7e-4ed3-9f0a-f3bd6fd25d6d"
+      ],
+      "sampleKeys": [
+        "created_at",
+        "email",
+        "encryptedPassword",
+        "id",
+        "password",
+        "phone",
+        "role",
+        "updatedAt",
+        "updated_at"
+      ]
+    },
+    "warehouses": {
+      "exists": true,
+      "count": 2,
+      "columns": [
+        "address",
+        "capacity",
+        "contact_person",
+        "created_at",
+        "id",
+        "location",
+        "name",
+        "phone",
+        "status",
+        "updated_at"
+      ],
+      "sampleIds": [
+        "wh-bhiwandi-01",
+        "wh-manesar-01"
+      ],
+      "sampleKeys": [
+        "address",
+        "capacity",
+        "contact_person",
+        "created_at",
+        "id",
+        "location",
+        "name",
+        "phone",
+        "status",
+        "updated_at"
+      ]
+    },
+    "wholesalers": {
+      "exists": true,
+      "count": 0,
+      "columns": [],
+      "sampleIds": [],
+      "sampleKeys": []
+    },
+    "wishlist_items": {
+      "exists": true,
+      "count": 1,
+      "columns": [
+        "created_at",
+        "id",
+        "product_id",
+        "updatedAt",
+        "updated_at",
+        "user_id"
+      ],
+      "sampleIds": [
+        "c8124442-42dd-433a-a849-39f74e526c96"
+      ],
+      "sampleKeys": [
+        "created_at",
+        "id",
+        "product_id",
+        "updatedAt",
+        "updated_at",
+        "user_id"
+      ]
+    }
+  }
+}

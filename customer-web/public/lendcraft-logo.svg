@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-label="LendCraft">
+  <defs>
+    <linearGradient id="lcBg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D3B3E"/>
+      <stop offset="100%" stop-color="#115E59"/>
+    </linearGradient>
+    <linearGradient id="lcMint" x1="10" y1="8" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5EEAD4"/>
+      <stop offset="100%" stop-color="#2DD4BF"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#lcBg)"/>
+  <path d="M14 12h6v18h12v6H14V12z" fill="#FFFFFF"/>
+  <path d="M26 12l9 9-9 9-3.8-3.8 5.2-5.2-5.2-5.2L26 12z" fill="url(#lcMint)"/>
+</svg>

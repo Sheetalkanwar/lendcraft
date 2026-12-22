@@ -1,0 +1,95 @@
+<aside class="lx-emi" aria-labelledby="lx-emi-heading">
+  <h2 id="lx-emi-heading">Choose Your EMI Plan</h2>
+
+  @if (plans().length === 0) {
+    <p class="lx-emi__note">
+      <i class="pi pi-info-circle" aria-hidden="true"></i>
+      No customer-visible EMI plans are configured for this product.
+    </p>
+  } @else {
+    <div class="lx-emi__plans" role="list" aria-label="EMI tenure plans">
+      @for (plan of plans(); track plan.months) {
+        <div role="listitem">
+          <app-plan-card
+            [plan]="plan"
+            [selected]="activePlan()?.months === plan.months"
+            (select)="selectPlan($event)"
+          />
+        </div>
+      }
+    </div>
+  }
+
+  @if (summary(); as plan) {
+    <div class="lx-emi__summary" aria-label="Plan summary">
+      <div>
+        <span>Product Price</span>
+        <strong>{{ formatInr(plan.productPrice) }}</strong>
+      </div>
+      <div>
+        <span>Down Payment</span>
+        <strong class="is-neg">- {{ formatInr(plan.downPayment) }}</strong>
+      </div>
+      <div>
+        <span>Service Charge</span>
+        <strong class="is-pos">+ {{ formatInr(plan.serviceCharge) }}</strong>
+      </div>
+      <div>
+        <span>Delivery Charge</span>
+        <strong class="is-pos">+ {{ formatInr(plan.deliveryCharge) }}</strong>
+      </div>
+      <div>
+        <span>EMI Principal</span>
+        <strong>{{ formatInr(plan.loanAmount) }}</strong>
+      </div>
+      <div>
+        <span>Monthly EMI</span>
+        <strong>{{ formatInr(plan.monthlyEmi) }}</strong>
+      </div>
+      <div class="lx-emi__total">
+        <span>Total Payable</span>
+        <strong>{{ formatInr(plan.totalPayable) }}</strong>
+      </div>
+    </div>
+  }
+
+  <button
+    type="button"
+    class="lx-emi__btn lx-emi__btn--primary"
+    [disabled]="proceeding()"
+    (click)="proceedWithEmi()"
+  >
+    {{ proceeding() ? 'Please wait…' : 'Proceed with EMI' }}
+  </button>
+  <button
+    type="button"
+    class="lx-emi__btn lx-emi__btn--secondary"
+    [disabled]="proceeding()"
+    (click)="buyNow()"
+  >
+    Buy Now
+  </button>
+  <button
+    type="button"
+    class="lx-emi__btn lx-emi__btn--secondary"
+    [disabled]="proceeding() || addingToCart()"
+    (click)="addToCart()"
+  >
+    {{ cartMessage() || (addingToCart() ? 'Adding…' : 'Add to Cart') }}
+  </button>
+
+  @if (actionError(); as err) {
+    <p class="lx-emi__error" role="alert">{{ err }}</p>
+  }
+  @if (!inStock()) {
+    <p class="lx-emi__note">
+      <i class="pi pi-info-circle" aria-hidden="true"></i>
+      Currently marked out of stock — you can still continue; availability is confirmed at checkout.
+    </p>
+  }
+
+  <p class="lx-emi__note">
+    <i class="pi pi-info-circle" aria-hidden="true"></i>
+    Processing fee is included in the EMI principal (0% interest). Total payable = product price + processing fee. Final eligibility depends on verification.
+  </p>
+</aside>

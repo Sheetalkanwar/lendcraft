@@ -1,0 +1,183 @@
+<div class="lx-oc">
+  <section class="lx-oc__card" aria-labelledby="lx-oc-title">
+    <div class="lx-oc__icon" aria-hidden="true">
+      <i class="pi pi-check"></i>
+    </div>
+
+    <h1 id="lx-oc-title">Payment Successful</h1>
+    <p class="lx-oc__lead">Your down payment has been received successfully.</p>
+    <p class="lx-oc__sub">Your order has been confirmed.</p>
+
+    @if (banner(); as b) {
+      <div
+        class="lx-oc__banner"
+        role="status"
+        [class.is-replayed]="b.alreadyProcessed"
+      >
+        <div class="lx-oc__banner-icon" aria-hidden="true">
+          <i class="pi pi-check"></i>
+        </div>
+
+        <div class="lx-oc__banner-body">
+          <h2>{{ b.title }}</h2>
+          <p>{{ b.message }}</p>
+
+          @if (b.paymentId; as pid) {
+            <p class="lx-oc__banner-meta">
+              Payment ID: <code>{{ pid }}</code>
+            </p>
+          }
+
+          @if (viewOrderId(); as orderId) {
+            <a
+              [routerLink]="['/orders', orderId]"
+              [queryParams]="{ autopay: 1 }"
+              class="lx-btn lx-btn--primary"
+            >
+              View your order
+            </a>
+          }
+        </div>
+
+        <button
+          type="button"
+          class="lx-oc__banner-close"
+          aria-label="Dismiss"
+          (click)="dismissBanner()"
+        >
+          <i class="pi pi-times"></i>
+        </button>
+      </div>
+    }
+
+    @if (error(); as err) {
+      <div class="lx-oc__alert" role="alert">{{ err }}</div>
+    }
+    @if (info(); as message) {
+      <div class="lx-oc__info" role="status">{{ message }}</div>
+    }
+
+    @if (loading() && !order()) {
+      <p class="lx-oc__loading" aria-live="polite">Loading order confirmation…</p>
+    }
+
+    @if (!loading() && !order() && error()) {
+      <div class="lx-oc__actions">
+        <button type="button" class="lx-btn lx-btn--primary" (click)="goHome()">
+          Back to Home
+        </button>
+      </div>
+    }
+
+    @if (order(); as data) {
+      <div class="lx-oc__product">
+        <img [src]="data.productImage" [alt]="data.productName || 'Product'" width="88" height="88" />
+        <div>
+          <p class="lx-oc__product-name">{{ data.productName || data.productId }}</p>
+          <p class="lx-oc__product-price">{{ formatMoney(data.productPrice) }}</p>
+        </div>
+      </div>
+
+      <dl class="lx-oc__meta">
+        <div>
+          <dt>Order Number</dt>
+          <dd>{{ data.orderNumber }}</dd>
+        </div>
+        <div>
+          <dt>Application Number</dt>
+          <dd>{{ data.applicationNumber }}</dd>
+        </div>
+        <div>
+          <dt>Payment ID</dt>
+          <dd>{{ data.paymentId || '—' }}</dd>
+        </div>
+        <div>
+          <dt>Transaction Date</dt>
+          <dd>{{ formatDate(data.transactionDate) }}</dd>
+        </div>
+        <div>
+          <dt>Amount Paid</dt>
+          <dd class="is-gold">{{ formatMoney(data.amountPaid) }}</dd>
+        </div>
+        <div>
+          <dt>Remaining Loan Amount</dt>
+          <dd>{{ formatMoney(data.remainingLoanAmount) }}</dd>
+        </div>
+        <div>
+          <dt>Estimated Delivery Date</dt>
+          <dd>{{ formatDeliveryDate(data.estimatedDeliveryDate) }}</dd>
+        </div>
+        <div>
+          <dt>Order Status</dt>
+          <dd><span class="lx-oc__badge">{{ data.orderStatus }}</span></dd>
+        </div>
+      </dl>
+
+      <section
+        #timelineSection
+        class="lx-oc__timeline-wrap"
+        aria-labelledby="lx-oc-timeline-title"
+      >
+        <h2 id="lx-oc-timeline-title">Order Progress</h2>
+        <ol class="lx-oc__timeline">
+          <li class="is-done">
+            <i class="pi pi-check" aria-hidden="true"></i>
+            <span>Application Approved</span>
+          </li>
+          <li class="is-done">
+            <i class="pi pi-check" aria-hidden="true"></i>
+            <span>Offer Accepted</span>
+          </li>
+          <li class="is-done">
+            <i class="pi pi-check" aria-hidden="true"></i>
+            <span>Down Payment Completed</span>
+          </li>
+          <li class="is-done">
+            <i class="pi pi-check" aria-hidden="true"></i>
+            <span>Order Confirmed</span>
+          </li>
+          <li [class.is-done]="data.timeline.shipped" [class.is-pending]="!data.timeline.shipped">
+            <i class="pi" [class.pi-check]="data.timeline.shipped" [class.pi-circle]="!data.timeline.shipped" aria-hidden="true"></i>
+            <span>Shipped</span>
+          </li>
+          <li [class.is-done]="data.timeline.delivered" [class.is-pending]="!data.timeline.delivered">
+            <i class="pi" [class.pi-check]="data.timeline.delivered" [class.pi-circle]="!data.timeline.delivered" aria-hidden="true"></i>
+            <span>Delivered</span>
+          </li>
+        </ol>
+      </section>
+
+      <div class="lx-oc__actions">
+        <button
+          type="button"
+          class="lx-btn lx-btn--primary"
+          [disabled]="!order()"
+          (click)="trackOrder()"
+        >
+          Track Order
+        </button>
+        <button
+          type="button"
+          class="lx-btn lx-btn--outline"
+          [class.is-loading]="navigating()"
+          [disabled]="navigating()"
+          (click)="viewEmiSchedule()"
+        >
+          View EMI Schedule
+        </button>
+        <button
+          type="button"
+          class="lx-btn lx-btn--outline"
+          [class.is-loading]="downloading()"
+          [disabled]="downloading() || !order()"
+          (click)="downloadReceipt()"
+        >
+          Download Receipt
+        </button>
+        <button type="button" class="lx-btn lx-btn--outline" (click)="goHome()">
+          Back to Home
+        </button>
+      </div>
+    }
+  </section>
+</div>

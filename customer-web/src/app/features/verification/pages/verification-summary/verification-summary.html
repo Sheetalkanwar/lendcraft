@@ -1,0 +1,211 @@
+<div class="lx-summary">
+  <header class="lx-summary__header">
+    <h1>Verification Summary</h1>
+    <p>Please review your verified information before submitting your EMI application.</p>
+  </header>
+
+  @if (review(); as ctx) {
+    @if (ctx.verification.mobileVerified && ctx.verification.aadhaarVerified && ctx.verification.panVerified) {
+      <div class="lx-summary__complete" role="status">
+        <i class="pi pi-check-circle" aria-hidden="true"></i>
+        <strong>KYC Complete</strong>
+        <span>Your verified details are ready for this EMI application.</span>
+      </div>
+    }
+  }
+
+  @if (error(); as err) {
+    <div class="lx-summary__alert" role="alert">{{ err }}</div>
+  }
+
+  @if (planMissing()) {
+    <div class="lx-summary__alert" role="status">
+      Select an EMI plan from a product page to continue.
+      <a routerLink="/products" class="lx-btn lx-btn--outline" style="margin-left: 0.5rem">Browse products</a>
+    </div>
+  }
+
+  @if (feePaidContinue()) {
+    <div class="lx-summary__actions" style="margin-bottom: 1rem">
+      <button
+        type="button"
+        class="lx-btn lx-btn--primary"
+        [disabled]="submitting() || !product()"
+        (click)="continueAfterPaidFee()"
+      >
+        {{ submitting() ? 'Continuing…' : 'Continue EMI submission' }}
+      </button>
+    </div>
+  }
+
+  @if (loading() && !review()) {
+    <div class="lx-summary__loading" aria-live="polite">Loading verification summary…</div>
+  }
+
+  @if (review(); as ctx) {
+    <div class="lx-summary__grid">
+      <section class="lx-summary__card" aria-labelledby="lx-personal-title">
+        <h2 id="lx-personal-title">Personal Details</h2>
+        <dl class="lx-summary__dl">
+          <div>
+            <dt>Full Name</dt>
+            <dd>{{ ctx.personal.fullName }}</dd>
+          </div>
+          <div>
+            <dt>Mobile Number</dt>
+            <dd>+91 {{ ctx.personal.mobile }}</dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd>{{ ctx.personal.email }}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="lx-summary__card" aria-labelledby="lx-aadhaar-title">
+        <div class="lx-summary__card-top">
+          <h2 id="lx-aadhaar-title">Aadhaar</h2>
+          <span class="lx-summary__chip" [class.is-ok]="ctx.aadhaar.verified">{{ ctx.aadhaar.status }}</span>
+        </div>
+        <dl class="lx-summary__dl">
+          <div>
+            <dt>Masked Aadhaar Number</dt>
+            <dd>{{ ctx.aadhaar.aadhaarNumberMasked || '—' }}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="lx-summary__card" aria-labelledby="lx-pan-title">
+        <div class="lx-summary__card-top">
+          <h2 id="lx-pan-title">PAN</h2>
+          <span class="lx-summary__chip" [class.is-ok]="ctx.pan.verified">{{ ctx.pan.status }}</span>
+        </div>
+        <dl class="lx-summary__dl">
+          <div>
+            <dt>Masked PAN Number</dt>
+            <dd>{{ ctx.pan.panNumberMasked || '—' }}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="lx-summary__card" aria-labelledby="lx-bank-title">
+        <div class="lx-summary__card-top">
+          <h2 id="lx-bank-title">Bank Details</h2>
+          <span class="lx-summary__chip" [class.is-ok]="ctx.bank.verified">{{ ctx.bank.status }}</span>
+        </div>
+        <dl class="lx-summary__dl">
+          <div>
+            <dt>Account Holder Name</dt>
+            <dd>{{ ctx.bank.accountHolderName || '—' }}</dd>
+          </div>
+          <div>
+            <dt>Bank Name</dt>
+            <dd>{{ ctx.bank.bankName || '—' }}</dd>
+          </div>
+          <div>
+            <dt>Masked Account Number</dt>
+            <dd>{{ ctx.bank.accountNumberMasked || '—' }}</dd>
+          </div>
+          <div>
+            <dt>IFSC Code</dt>
+            <dd>{{ ctx.bank.ifscCode || '—' }}</dd>
+          </div>
+        </dl>
+      </section>
+
+      @if (product(); as plan) {
+        <section class="lx-summary__card lx-summary__card--wide" aria-labelledby="lx-product-title">
+          <h2 id="lx-product-title">Product Summary</h2>
+          <dl class="lx-summary__dl lx-summary__dl--grid">
+            <div>
+              <dt>Product Name</dt>
+              <dd>{{ plan.productName }}</dd>
+            </div>
+            <div>
+              <dt>Selling Price</dt>
+              <dd>{{ formatInr(plan.sellingPrice) }}</dd>
+            </div>
+            <div>
+              <dt>Requested Loan Amount</dt>
+              <dd>{{ formatInr(plan.requestedAmount) }}</dd>
+            </div>
+            <div>
+              <dt>Requested Down Payment</dt>
+              <dd>{{ formatInr(plan.requestedDownPayment) }}</dd>
+            </div>
+            <div>
+              <dt>Requested EMI Tenure</dt>
+              <dd>{{ plan.requestedTenure }} months</dd>
+            </div>
+            <div>
+              <dt>Monthly EMI (estimated)</dt>
+              <dd>{{ formatInr(plan.estimatedMonthlyEmi) }}</dd>
+            </div>
+          </dl>
+        </section>
+      }
+
+      <section class="lx-summary__card lx-summary__card--wide" aria-labelledby="lx-declare-title">
+        <h2 id="lx-declare-title">Declaration</h2>
+
+        @if (alreadySubmitted()) {
+          <div class="lx-summary__alert" role="status">
+            Your EMI application is already submitted and is waiting for admin review.
+          </div>
+          <div class="lx-summary__actions">
+            <a routerLink="/verification" class="lx-btn lx-btn--outline">Back</a>
+            <a routerLink="/application/pending" class="lx-btn lx-btn--primary">
+              View Application Status
+            </a>
+          </div>
+        } @else {
+          <div class="lx-summary__consents">
+            <label class="lx-summary__consent">
+              <input
+                type="checkbox"
+                [checked]="accepted()"
+                (change)="onAcceptChange($event)"
+              />
+              <span>
+                I confirm that all the information provided is accurate and I agree to the Terms &amp;
+                Conditions.
+              </span>
+            </label>
+
+            @if (kycFeeAlreadyPaid()) {
+              <div class="lx-summary__consent" style="color: #16a34a; font-weight: 600">
+                <i class="pi pi-check-circle" aria-hidden="true"></i>
+                <span>₹399 One-time KYC Verification Fee is already paid &amp; locked.</span>
+              </div>
+            } @else {
+              <label class="lx-summary__consent">
+                <input
+                  type="checkbox"
+                  [checked]="acceptedOneTimePayment()"
+                  (change)="onOneTimePaymentAcceptChange($event)"
+                />
+                <span>
+                  I understand and agree to pay the one-time payment (KYC / verification fee and any
+                  applicable down payment) required to process this EMI application.
+                </span>
+              </label>
+            }
+          </div>
+
+          <div class="lx-summary__actions">
+            <a routerLink="/verification" class="lx-btn lx-btn--outline">Back</a>
+            <button
+              type="button"
+              class="lx-btn lx-btn--primary"
+              [class.is-loading]="submitting()"
+              [disabled]="!canSubmit()"
+              (click)="submitApplication()"
+            >
+              Submit EMI Application
+            </button>
+          </div>
+        }
+      </section>
+    </div>
+  }
+</div>

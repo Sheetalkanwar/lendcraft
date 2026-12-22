@@ -1,0 +1,260 @@
+<app-page-header
+  [title]="product()?.name || 'Product'"
+  subtitle="Complete catalogue record from the product API"
+>
+  <button
+    leading
+    pButton
+    type="button"
+    icon="pi pi-arrow-left"
+    label="Back"
+    [text]="true"
+    (click)="back()"
+  ></button>
+  <div actions>
+    @if (isPendingApproval() && canApproveProducts()) {
+      <button
+        *appCan="'products.edit'"
+        pButton
+        type="button"
+        icon="pi pi-check"
+        label="Approve"
+        severity="success"
+        [disabled]="!product() || deciding() !== null || !!emiApproveBlockedReason()"
+        [loading]="deciding() === 'approve'"
+        (click)="confirmApprove()"
+      ></button>
+      <button
+        *appCan="'products.edit'"
+        pButton
+        type="button"
+        icon="pi pi-times"
+        label="Reject"
+        severity="danger"
+        [outlined]="true"
+        [disabled]="!product() || deciding() !== null"
+        [loading]="deciding() === 'reject'"
+        (click)="confirmReject()"
+      ></button>
+    }
+    @if (canEditProducts()) {
+      <button
+        pButton
+        type="button"
+        icon="pi pi-pencil"
+        label="Edit Product"
+        [disabled]="!product()"
+        (click)="edit()"
+      ></button>
+    }
+  </div>
+</app-page-header>
+
+@if (loading()) {
+  <app-branded-loader message="Loading Product..." />
+} @else if (error()) {
+  <app-error-state [message]="error()!" (retry)="load()" />
+} @else if (product(); as product) {
+  <div class="detail">
+    <section class="hero">
+      <div class="gallery">
+        <div class="gallery__main">
+          @if (gallery()[activeImage()]; as src) {
+            <img [src]="src" [alt]="product.name" />
+          } @else {
+            <div class="gallery__empty">
+              <i class="pi pi-image" aria-hidden="true"></i>
+              <span>No product image</span>
+            </div>
+          }
+        </div>
+        @if (gallery().length > 1) {
+          <div class="gallery__thumbs" role="list">
+            @for (src of gallery(); track src; let i = $index) {
+              <button
+                type="button"
+                class="gallery__thumb"
+                [class.gallery__thumb--active]="activeImage() === i"
+                (click)="selectImage(i)"
+              >
+                <img [src]="src" [alt]="'Image ' + (i + 1)" />
+              </button>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="summary">
+        <div class="summary__badges">
+          @if (isApprovedLocked()) {
+            <p-tag value="Approved (Locked)" severity="success" />
+          } @else {
+            <app-status-badge [status]="product.status" />
+          }
+          <span class="stock-pill" [attr.data-state]="stockState()">{{ stockLabel() }}</span>
+        </div>
+        @if (isApprovedLocked()) {
+          <p class="summary__lock-hint">
+            This product has been approved and can no longer be edited.
+          </p>
+        }
+        <h2>{{ product.name }}</h2>
+        <dl class="summary__facts">
+          @if (displayBrand()) {
+            <div><dt>Brand</dt><dd>{{ displayBrand() }}</dd></div>
+          }
+          @if (displaySku()) {
+            <div><dt>SKU</dt><dd>{{ displaySku() }}</dd></div>
+          }
+          @if (categoryLabel()) {
+            <div><dt>Category</dt><dd>{{ categoryLabel() }}</dd></div>
+          }
+          @if (displayPrice() !== null) {
+            <div>
+              <dt>Price</dt>
+              <dd class="summary__price">{{ displayPrice()! | currency: 'INR' : 'symbol' : '1.0-0' }}</dd>
+            </div>
+          }
+          <div>
+            <dt>Stock</dt>
+            <dd>{{ stockQty() }}</dd>
+          </div>
+        </dl>
+        @if (product.shortDescription || wizard()?.shortDescription) {
+          <p class="summary__copy">{{ product.shortDescription || wizard()?.shortDescription }}</p>
+        }
+        @if (canEditProducts()) {
+          <div class="summary__actions">
+            <ng-container *ngTemplateOutlet="editBtn" />
+            @if (showEmiDecision()) {
+              <ng-container *ngTemplateOutlet="rejectBtn" />
+              <ng-container *ngTemplateOutlet="approveBtn" />
+            }
+          </div>
+        }
+      </div>
+    </section>
+
+    @if (showEmiDecision()) {
+      <section class="emi-decision">
+        <div class="emi-decision__head">
+          <div>
+            <h3>Does this product require EMI?</h3>
+            <p>Choose EMI, save the decision, then approve or reject this product.</p>
+          </div>
+        </div>
+        <div class="emi-choice" role="group" aria-label="EMI required">
+          <button
+            type="button"
+            class="emi-choice__btn"
+            [class.emi-choice__btn--active]="emiRequired()"
+            [disabled]="savingEmi() || deciding() !== null"
+            (click)="chooseEmiRequired(true)"
+          >
+            Require EMI
+          </button>
+          <button
+            type="button"
+            class="emi-choice__btn"
+            [class.emi-choice__btn--active]="!emiRequired()"
+            [disabled]="savingEmi() || deciding() !== null"
+            (click)="chooseEmiRequired(false)"
+          >
+            Do not require EMI
+          </button>
+        </div>
+
+        @if (emiRequired()) {
+          <app-product-emi-config
+            [sellingPrice]="emiSellingPrice()"
+            [plans]="wizard()?.emiPlans ?? []"
+            [settings]="emiSettingsFromWizard()"
+            (changed)="onEmiConfigChanged()"
+          />
+        } @else {
+          <p class="emi-decision__note">
+            This product will be approved without EMI. Customers will not see EMI plans.
+          </p>
+        }
+      </section>
+    }
+
+    <div class="sections">
+      @for (section of sections(); track section.title) {
+        <section class="card">
+          <h3>{{ section.title }}</h3>
+          <dl>
+            @for (item of section.fields; track item.label) {
+              <div>
+                <dt>{{ item.label }}</dt>
+                <dd>{{ item.value }}</dd>
+              </div>
+            }
+          </dl>
+        </section>
+      }
+    </div>
+
+    @if (canEditProducts() && showEmiDecision()) {
+      <div class="decision-bar">
+        @if (emiApproveBlockedReason(); as reason) {
+          <p class="decision-bar__hint">{{ reason }}</p>
+        }
+        <div class="decision-bar__buttons">
+          <ng-container *ngTemplateOutlet="editBtn" />
+          <div class="decision-bar__end">
+            <ng-container *ngTemplateOutlet="rejectBtn" />
+            <button
+              pButton
+              type="button"
+              icon="pi pi-save"
+              label="Save EMI decision"
+              [disabled]="savingEmi() || deciding() !== null"
+              [loading]="savingEmi()"
+              (click)="saveEmiDecision()"
+            ></button>
+            <ng-container *ngTemplateOutlet="approveBtn" />
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+}
+
+<ng-template #editBtn>
+  <button
+    pButton
+    type="button"
+    icon="pi pi-pencil"
+    label="Edit Product"
+    severity="secondary"
+    [outlined]="true"
+    [disabled]="!product() || deciding() !== null || savingEmi()"
+    (click)="edit()"
+  ></button>
+</ng-template>
+<ng-template #rejectBtn>
+  <button
+    pButton
+    type="button"
+    icon="pi pi-times"
+    label="Reject"
+    severity="danger"
+    [outlined]="true"
+    [disabled]="!product() || deciding() !== null || savingEmi()"
+    [loading]="deciding() === 'reject'"
+    (click)="confirmReject()"
+  ></button>
+</ng-template>
+<ng-template #approveBtn>
+  <button
+    pButton
+    type="button"
+    icon="pi pi-check"
+    label="Approve"
+    severity="success"
+    [disabled]="!product() || deciding() !== null || savingEmi() || !!emiApproveBlockedReason()"
+    [loading]="deciding() === 'approve'"
+    (click)="confirmApprove()"
+  ></button>
+</ng-template>

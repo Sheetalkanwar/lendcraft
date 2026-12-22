@@ -1,0 +1,400 @@
+<app-page-header
+  title="Candidate KYC"
+  subtitle="Complete verification for an existing customer. Customer OTPs stay with DigiLocker."
+/>
+
+@if (!state()) {
+  <section class="candidate-search">
+    <div class="mode-grid">
+      <button
+        type="button"
+        class="mode-card"
+        [class.is-selected]="entryMode() === 'new'"
+        (click)="selectEntryMode('new')"
+      >
+        <span class="step-icon"><i class="pi pi-user-plus"></i></span>
+        <span>
+          <strong>1. Add New User</strong>
+          <small>Sign up a new customer with OTP, then open KYC</small>
+        </span>
+      </button>
+      <button
+        type="button"
+        class="mode-card"
+        [class.is-selected]="entryMode() === 'existing'"
+        (click)="selectEntryMode('existing')"
+      >
+        <span class="step-icon"><i class="pi pi-users"></i></span>
+        <span>
+          <strong>2. Existing User</strong>
+          <small>Search an existing customer and complete KYC</small>
+        </span>
+      </button>
+    </div>
+
+    @if (error()) {
+      <div class="notice notice--error">{{ error() }}</div>
+    }
+    @if (success()) {
+      <div class="notice notice--success">{{ success() }}</div>
+    }
+
+    @if (entryMode() === 'new') {
+      <div class="search-copy" style="margin-top:20px;">
+        <span class="eyebrow">New customer sign-up</span>
+        <h2>Create account &amp; verify OTP</h2>
+        <p>Enter customer details, send an OTP to their mobile number, and verify to begin KYC.</p>
+      </div>
+      @if (!otpChallengeToken()) {
+        <div class="form-grid" style="margin-top:16px;">
+          <div class="form-row">
+            <label for="new-full-name">Full name</label>
+            <input id="new-full-name" type="text" [(ngModel)]="newFullName" placeholder="e.g. Riya Sharma" autocomplete="off" />
+          </div>
+          <div class="form-row">
+            <label for="new-mobile">Mobile number (10 digits)</label>
+            <input id="new-mobile" type="tel" [(ngModel)]="newMobile" maxlength="10" placeholder="9876543210" autocomplete="off" />
+          </div>
+          <div class="form-row">
+            <label for="new-email">Email (optional)</label>
+            <input id="new-email" type="email" [(ngModel)]="newEmail" placeholder="customer@example.com" autocomplete="off" />
+          </div>
+        </div>
+        <div class="button-row" style="margin-top:16px;">
+          <button pButton type="button" label="Send OTP" icon="pi pi-send" [loading]="busy()" (click)="sendNewCustomerOtp()"></button>
+        </div>
+      } @else {
+        <div class="form-row" style="margin-top:16px;max-width:320px;">
+          <label for="new-otp">Enter 6-digit OTP sent to {{ newMobile }}</label>
+          <input id="new-otp" type="text" [(ngModel)]="newOtp" (keyup.enter)="verifyNewCustomerOtp()" maxlength="6" placeholder="123456" autocomplete="off" />
+        </div>
+        <div class="button-row" style="margin-top:16px;">
+          <button pButton type="button" label="Verify OTP &amp; Start KYC" icon="pi pi-check" [loading]="busy()" (click)="verifyNewCustomerOtp()"></button>
+          <button pButton type="button" label="Resend OTP" icon="pi pi-refresh" severity="secondary" [outlined]="true" [loading]="busy()" (click)="sendNewCustomerOtp()"></button>
+          <button pButton type="button" label="Edit details" severity="secondary" [text]="true" [disabled]="busy()" (click)="otpChallengeToken.set('')"></button>
+        </div>
+      }
+    } @else if (entryMode() === 'existing') {
+      <div class="search-copy" style="margin-top:20px;">
+        <span class="eyebrow">Existing customers only</span>
+        <h2>Select a customer</h2>
+        <p>Search by customer name or mobile number. This flow does not create user accounts.</p>
+      </div>
+      <div class="search-field">
+        <label for="candidate-search">Customer name or mobile</label>
+        <div class="search-row">
+          <input
+            id="candidate-search"
+            type="search"
+            [ngModel]="query()"
+            (ngModelChange)="query.set($event)"
+            (keyup.enter)="search()"
+            placeholder="e.g. Riya or 9876543210"
+            autocomplete="off"
+          />
+          <button pButton type="button" label="Search" icon="pi pi-search" [loading]="busy()" (click)="search()"></button>
+        </div>
+      </div>
+      @if (candidates().length) {
+        <div class="candidate-list">
+          @for (candidate of candidates(); track candidate.id) {
+            <button type="button" class="candidate" (click)="selectCandidate(candidate)">
+              <span class="candidate__avatar">{{ candidate.name.slice(0, 1) || 'C' }}</span>
+              <span class="candidate__info">
+                <strong>{{ candidate.name || 'Customer' }}</strong>
+                <small>{{ candidate.mobile }}</small>
+              </span>
+              <span class="candidate__status">{{ candidate.kycStatus }}</span>
+              <i class="pi pi-angle-right" aria-hidden="true"></i>
+            </button>
+          }
+        </div>
+      } @else if (query().trim().length >= 2 && !busy()) {
+        <div class="empty-search">No existing customer matched this search.</div>
+      }
+    }
+  </section>
+} @else if (loading()) {
+  <app-branded-loader message="Loading KYC progress..." />
+} @else {
+  <section class="customer-summary">
+    <button pButton type="button" icon="pi pi-arrow-left" label="Change customer" [text]="true" (click)="changeCustomer()"></button>
+    <div class="customer-summary__identity">
+      <div class="customer-avatar">{{ state()!.user.name.slice(0, 1) || 'C' }}</div>
+      <div>
+        <h2>{{ state()!.user.name }}</h2>
+        <p>{{ state()!.user.mobile }} <span>·</span> {{ state()!.user.email || 'No email' }}</p>
+      </div>
+    </div>
+    <div class="customer-summary__status">
+      <small>Current KYC status</small>
+      <strong [class.is-verified]="state()!.user.kycStatus.toLowerCase() === 'verified'">
+        {{ state()!.user.kycStatus }}
+      </strong>
+      <div class="button-row" style="margin-top:8px;">
+        <button pButton type="button" label="View KYC" icon="pi pi-eye" severity="secondary" [outlined]="true" size="small" (click)="viewFullKycDocument()"></button>
+        <button pButton type="button" label="Download KYC" icon="pi pi-download" severity="secondary" [outlined]="true" size="small" (click)="downloadFullKycDocument()"></button>
+      </div>
+    </div>
+  </section>
+
+  @if (error()) {
+    <div class="notice notice--error">{{ error() }}</div>
+  }
+  @if (success()) {
+    <div class="notice notice--success">{{ success() }}</div>
+  }
+
+  <nav class="stepper" aria-label="KYC progress">
+    @for (step of steps; track step; let i = $index) {
+      <button
+        type="button"
+        class="stepper__step"
+        [class.is-active]="activeStep() === i"
+        [class.is-complete]="isComplete(i)"
+        (click)="openStep(i)"
+      >
+        <span class="stepper__number">
+          @if (isComplete(i)) { <i class="pi pi-check" aria-hidden="true"></i> } @else { {{ i + 1 }} }
+        </span>
+        <span>{{ step }}</span>
+      </button>
+    }
+  </nav>
+
+  <section class="step-card">
+    @switch (activeStep()) {
+      @case (0) {
+        <div class="step-heading">
+          <span class="step-icon"><i class="pi pi-user"></i></span>
+          <div><h2>Customer selected</h2><p>Continue KYC for this existing account.</p></div>
+        </div>
+        <div class="customer-detail-grid">
+          <div><span>Full name</span><strong>{{ state()!.user.name }}</strong></div>
+          <div><span>Mobile</span><strong>{{ state()!.user.mobile }}</strong></div>
+          <div><span>KYC status</span><strong>{{ state()!.user.kycStatus }}</strong></div>
+        </div>
+        <button pButton type="button" label="Continue to Aadhaar" icon="pi pi-arrow-right" iconPos="right" (click)="openStep(1)"></button>
+      }
+      @case (1) {
+        <div class="step-heading">
+          <span class="step-icon"><i class="pi pi-id-card"></i></span>
+          <div><h2>Aadhaar via DigiLocker</h2><p>The customer completes DigiLocker and authorizes Aadhaar directly.</p></div>
+        </div>
+        <div class="notice notice--info">
+          Cashfree no longer supports Aadhaar OTP submission by an admin. Generate a secure DigiLocker link;
+          the customer enters their OTP directly with DigiLocker. The OTP is never shown to or stored by LendCraft.
+        </div>
+        @if (state()!.kyc.aadhaar?.status === 'VERIFIED') {
+          <div class="result result--success">
+            <i class="pi pi-check-circle"></i>
+            <div style="flex:1;">
+              <strong>Aadhaar verified</strong>
+              <span>
+                {{ state()!.kyc.aadhaar?.maskedAadhaar }}
+                @if (state()!.kyc.aadhaar?.fullName) { · {{ state()!.kyc.aadhaar?.fullName }} }
+                @if (state()!.kyc.aadhaar?.dob) { · DOB: {{ state()!.kyc.aadhaar?.dob }} }
+              </span>
+              @if (state()!.kyc.aadhaar?.address) {
+                <span style="display:block;margin-top:4px;font-size:12px;opacity:.85;">{{ state()!.kyc.aadhaar?.address }}</span>
+              }
+            </div>
+          </div>
+          <div class="button-row" style="margin-top:12px;">
+            <button pButton type="button" label="View verified document" icon="pi pi-eye" severity="secondary" [outlined]="true" (click)="viewAadhaarDocument()"></button>
+            <button pButton type="button" label="Download document" icon="pi pi-download" (click)="downloadAadhaarDocument()"></button>
+            @if (state()!.kyc.aadhaar?.xmlUrl) {
+              <a class="text-link" [href]="state()!.kyc.aadhaar?.xmlUrl" target="_blank" rel="noopener noreferrer">Download XML <i class="pi pi-external-link"></i></a>
+            }
+          </div>
+        } @else {
+          <div class="form-row">
+            <label for="user-flow">DigiLocker account</label>
+            <select id="user-flow" [(ngModel)]="userFlow">
+              <option value="signin">Customer already has DigiLocker</option>
+              <option value="signup">Customer needs DigiLocker sign-up</option>
+            </select>
+          </div>
+          <div class="button-row">
+            <button pButton type="button" label="Generate DigiLocker link" icon="pi pi-link" [loading]="busy()" (click)="startDigiLocker()"></button>
+            @if (state()!.kyc.aadhaar?.url) {
+              <a class="text-link" [href]="state()!.kyc.aadhaar?.url" target="_blank" rel="noopener noreferrer">Open customer link <i class="pi pi-external-link"></i></a>
+              <button pButton type="button" label="Refresh status" icon="pi pi-refresh" severity="secondary" [outlined]="true" [loading]="busy()" (click)="refreshDigiLocker()"></button>
+            }
+          </div>
+          @if (state()!.kyc.aadhaar?.status === 'PENDING') {
+            <p class="helper">Waiting for the customer to finish DigiLocker. You can refresh this step later.</p>
+          }
+        }
+      }
+      @case (2) {
+        <div class="step-heading">
+          <span class="step-icon"><i class="pi pi-id-card"></i></span>
+          <div><h2>PAN verification</h2><p>Enter the customer’s PAN. Full PAN is sent to Cashfree and not stored by this admin flow.</p></div>
+        </div>
+        <div class="form-row">
+          <label for="pan-number">PAN number</label>
+          <input id="pan-number" type="text" [(ngModel)]="panNumber" (keyup.enter)="verifyPan()" placeholder="ABCDE1234F" maxlength="10" autocomplete="off" />
+        </div>
+        <button pButton type="button" label="Verify PAN" icon="pi pi-shield" [loading]="busy()" [disabled]="state()!.kyc.pan?.status === 'VERIFIED'" (click)="verifyPan()"></button>
+        @if (state()!.kyc.pan; as pan) {
+          <div class="result" [class.result--success]="pan.status === 'VERIFIED'" [class.result--error]="pan.status === 'FAILED'">
+            @if (pan.status === 'FAILED') {
+              <button
+                type="button"
+                class="result__dismiss"
+                title="Remove failed PAN history"
+                aria-label="Remove failed PAN history"
+                [disabled]="busy()"
+                (click)="dismissFailedPan()"
+              >
+                <i class="pi pi-times-circle"></i>
+              </button>
+            } @else {
+              <i class="pi pi-check-circle"></i>
+            }
+            <div>
+              <strong>{{ pan.status === 'VERIFIED' ? 'PAN verified' : 'PAN verification failed' }}</strong>
+              <span>{{ pan.registeredName || 'Registered name unavailable' }} · {{ pan.nameMatchResult || 'No name match' }}
+                @if (pan.nameMatchScore !== null) { · {{ pan.nameMatchScore }}% }
+              </span>
+            </div>
+          </div>
+        }
+      }
+      @case (3) {
+        <div class="step-heading">
+          <span class="step-icon"><i class="pi pi-building-columns"></i></span>
+          <div><h2>Bank account verification</h2><p>Account details are sent to Cashfree for verification; only masked details are retained.</p></div>
+        </div>
+        @if (state()!.kyc.bank?.status === 'VERIFIED') {
+          <div class="result result--success">
+            <i class="pi pi-check-circle"></i>
+            <div><strong>Bank account verified</strong><span>{{ state()!.kyc.bank?.accountMasked }} · {{ state()!.kyc.bank?.ifsc }} · {{ state()!.kyc.bank?.nameMatchResult }}</span></div>
+          </div>
+        } @else {
+          <div class="form-grid">
+            <div class="form-row"><label for="holder-name">Account holder name</label><input id="holder-name" [(ngModel)]="accountHolderName" autocomplete="off" /></div>
+            <div class="form-row"><label for="account-number">Account number</label><input id="account-number" type="text" [(ngModel)]="accountNumber" autocomplete="off" /></div>
+            <div class="form-row"><label for="ifsc">IFSC</label><input id="ifsc" [(ngModel)]="ifsc" maxlength="11" autocomplete="off" /></div>
+          </div>
+          <button pButton type="button" label="Verify bank account" icon="pi pi-shield" [loading]="busy()" (click)="verifyBank()"></button>
+        }
+        @if (state()!.kyc.bank && state()!.kyc.bank?.status !== 'VERIFIED') {
+          <div class="result result--error">
+            <button
+              type="button"
+              class="result__dismiss"
+              title="Remove failed bank history"
+              aria-label="Remove failed bank history"
+              [disabled]="busy()"
+              (click)="dismissFailedBank()"
+            >
+              <i class="pi pi-times-circle"></i>
+            </button>
+            <div>
+              <strong>Bank verification failed</strong>
+              <span>{{ state()!.kyc.bank?.nameMatchResult || state()!.kyc.bank?.accountStatus }}</span>
+            </div>
+          </div>
+        }
+      }
+      @case (4) {
+        <div class="step-heading">
+          <span class="step-icon"><i class="pi pi-wallet"></i></span>
+          <div><h2>KYC fee payment</h2><p>Fixed KYC fee: ₹{{ state()!.feeAmount }}.</p></div>
+        </div>
+        @if (paymentIsPaid) {
+          <div class="result result--success">
+            <i class="pi pi-check-circle"></i>
+            <div>
+              <strong>{{ state()!.kyc.payment?.status === 'PAID_MANUAL' ? 'Paid - manually verified by admin' : 'Payment received' }}</strong>
+              <span>{{ state()!.kyc.payment?.paymentReference || 'Payment confirmed' }}</span>
+            </div>
+          </div>
+          <div class="button-row" style="margin-top:12px;">
+            <button pButton type="button" label="View receipt" icon="pi pi-eye" severity="secondary" [outlined]="true" (click)="viewPaymentReceipt()"></button>
+            <button pButton type="button" label="Download receipt" icon="pi pi-download" (click)="downloadPaymentReceipt()"></button>
+            @if (state()!.kyc.payment?.status === 'PAID_MANUAL') {
+              <button pButton type="button" label="View payment screenshot" icon="pi pi-image" severity="secondary" [outlined]="true" (click)="viewProof()"></button>
+            }
+          </div>
+        } @else {
+          <div class="payment-actions">
+            <div class="payment-option">
+              <h3>Send payment link to customer</h3>
+              <p>Verified customer mobile is pre-filled. Generate a link and send it on WhatsApp or SMS.</p>
+              <div class="form-row" style="margin:12px 0;">
+                <label for="payment-mobile">Customer mobile number (10 digits)</label>
+                <input id="payment-mobile" type="tel" [(ngModel)]="paymentMobile" maxlength="10" placeholder="9876543210" />
+              </div>
+              <button pButton type="button" label="Create ₹399 payment link" icon="pi pi-link" [loading]="busy()" (click)="createPaymentLink()"></button>
+              @if (state()!.kyc.payment?.linkUrl) {
+                <a class="payment-url" [href]="state()!.kyc.payment?.linkUrl" target="_blank" rel="noopener noreferrer">{{ state()!.kyc.payment?.linkUrl }}</a>
+                <div class="button-row" style="margin-top:10px;">
+                  <button pButton type="button" label="Send SMS" icon="pi pi-send" [loading]="busy()" (click)="sendPaymentSms()"></button>
+                  <button pButton type="button" label="Copy link" icon="pi pi-copy" severity="secondary" [outlined]="true" (click)="copyPaymentLink()"></button>
+                  <a class="text-link" [href]="whatsappShareUrl()" target="_blank" rel="noopener noreferrer">Send on WhatsApp <i class="pi pi-external-link"></i></a>
+                  <button pButton type="button" label="Refresh payment status" icon="pi pi-refresh" severity="secondary" [outlined]="true" [loading]="busy()" (click)="refreshPayment()"></button>
+                </div>
+              }
+            </div>
+            <div class="payment-divider"><span>or</span></div>
+            <div class="payment-option">
+              <h3>Customer paid outside the link</h3>
+              <p>Upload an image receipt and record its reference. This is marked as manually verified by the admin.</p>
+              @if (state()!.kyc.payment?.status === 'PENDING') {
+                <p class="helper">Refresh or resolve the active Cashfree link before recording a separate manual payment.</p>
+              }
+              @if (!manualPaymentOpen) {
+                <button pButton type="button" label="Record manual payment" icon="pi pi-receipt" severity="secondary" [outlined]="true" [disabled]="state()!.kyc.payment?.status === 'PENDING'" (click)="manualPaymentOpen = true"></button>
+              } @else {
+                <div class="form-row"><label for="payment-reference">Payment reference</label><input id="payment-reference" [(ngModel)]="paymentReference" maxlength="100" /></div>
+                <div class="form-row"><label for="payment-screenshot">Screenshot (JPEG, PNG, WebP · max 5 MB)</label><input id="payment-screenshot" type="file" accept="image/jpeg,image/png,image/webp" (change)="onScreenshotChange($event)" /></div>
+                <button pButton type="button" label="Save manual payment" icon="pi pi-check" [loading]="busy()" (click)="recordManualPayment()"></button>
+              }
+            </div>
+          </div>
+        }
+      }
+      @case (5) {
+        <div class="step-heading">
+          <span class="step-icon"><i class="pi pi-clipboard"></i></span>
+          <div><h2>Final review</h2><p>Confirm all required checks before marking this customer verified.</p></div>
+        </div>
+        <div class="review-list">
+          <div>
+            <span>Aadhaar</span>
+            <strong>{{ state()!.kyc.aadhaar?.maskedAadhaar || 'Not complete' }} @if (state()!.kyc.aadhaar?.fullName) { · {{ state()!.kyc.aadhaar?.fullName }} }</strong>
+            @if (isComplete(1)) {
+              <button pButton type="button" label="View" icon="pi pi-eye" [text]="true" size="small" (click)="viewAadhaarDocument()"></button>
+              <button pButton type="button" label="Download" icon="pi pi-download" [text]="true" size="small" (click)="downloadAadhaarDocument()"></button>
+            }
+            <i class="pi" [class.pi-check-circle]="isComplete(1)" [class.pi-times-circle]="!isComplete(1)"></i>
+          </div>
+          <div><span>PAN</span><strong>{{ state()!.kyc.pan?.registeredName || state()!.kyc.pan?.maskedPan || 'Not complete' }} {{ state()!.kyc.pan?.nameMatchResult ? '· ' + state()!.kyc.pan?.nameMatchResult : '' }}</strong><i class="pi" [class.pi-check-circle]="isComplete(2)" [class.pi-times-circle]="!isComplete(2)"></i></div>
+          <div><span>Bank</span><strong>{{ state()!.kyc.bank?.accountMasked || 'Not complete' }} {{ state()!.kyc.bank?.nameMatchResult ? '· ' + state()!.kyc.bank?.nameMatchResult : '' }}</strong><i class="pi" [class.pi-check-circle]="isComplete(3)" [class.pi-times-circle]="!isComplete(3)"></i></div>
+          <div><span>Payment</span><strong>{{ state()!.kyc.payment?.status || 'Not complete' }}</strong><i class="pi" [class.pi-check-circle]="isComplete(4)" [class.pi-times-circle]="!isComplete(4)"></i></div>
+        </div>
+        @if (state()!.kyc.documents?.length) {
+          <div style="margin:16px 0;">
+            <h3 style="margin:0 0 8px;">Submitted documents</h3>
+            <div class="review-list">
+              @for (doc of state()!.kyc.documents!; track doc.label + doc.url) {
+                <div>
+                  <span>{{ doc.label }}</span>
+                  <a [href]="doc.url" target="_blank" rel="noopener">View / Download</a>
+                </div>
+              }
+            </div>
+          </div>
+        }
+        <div class="button-row" style="margin-top:12px;">
+          <button pButton type="button" label="Complete KYC" icon="pi pi-check" [loading]="busy()" [disabled]="!isComplete(1) || !isComplete(2) || !isComplete(3) || !isComplete(4) || state()!.kyc.status === 'verified'" (click)="complete()"></button>
+          <button pButton type="button" label="View Full KYC Document" icon="pi pi-eye" severity="secondary" [outlined]="true" (click)="viewFullKycDocument()"></button>
+          <button pButton type="button" label="Download Full KYC Document" icon="pi pi-download" severity="secondary" [outlined]="true" (click)="downloadFullKycDocument()"></button>
+        </div>
+      }
+    }
+  </section>
+}

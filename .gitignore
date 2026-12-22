@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.angular/
+.vercel
+.env
+.env.*
+!.env.example
+*.log
+backup/
+backups/
+backend/data/
+backend/backups/
+.freebuff/

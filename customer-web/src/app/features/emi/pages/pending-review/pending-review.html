@@ -1,0 +1,98 @@
+<div class="lx-pending">
+  <section class="lx-pending__card" aria-labelledby="lx-pending-title">
+    <div class="lx-pending__icon" aria-hidden="true">
+      <i class="pi pi-check"></i>
+    </div>
+
+    <h1 id="lx-pending-title">Application Submitted Successfully</h1>
+    <p class="lx-pending__lead">Your EMI application has been received.</p>
+    <p class="lx-pending__copy">Our finance team is reviewing your application.</p>
+
+    @if (error(); as err) {
+      <div class="lx-pending__alert" role="alert">{{ err }}</div>
+    }
+
+    @if (loading() && !current()) {
+      <p class="lx-pending__loading" aria-live="polite">Loading application status…</p>
+    }
+
+    @if (current(); as app) {
+      <dl class="lx-pending__meta">
+        <div>
+          <dt>Application Number</dt>
+          <dd>{{ app.applicationNumber }}</dd>
+        </div>
+        <div>
+          <dt>Application Date</dt>
+          <dd>{{ formatDate(app.submittedAt) }}</dd>
+        </div>
+        <div>
+          <dt>Current Status</dt>
+          <dd>
+            <span
+              class="lx-pending__badge"
+              [class.is-review]="isUnderReview()"
+            >
+              {{ statusBadge() }}
+            </span>
+          </dd>
+        </div>
+        <div>
+          <dt>Expected Review Time</dt>
+          <dd class="is-gold">24–48 Hours</dd>
+        </div>
+      </dl>
+
+      <ol class="lx-pending__timeline" aria-label="Application progress">
+        <li class="is-done">
+          <i class="pi pi-check" aria-hidden="true"></i>
+          <span>Mobile Verified</span>
+        </li>
+        <li class="is-done">
+          <i class="pi pi-check" aria-hidden="true"></i>
+          <span>Aadhaar Verified</span>
+        </li>
+        <li class="is-done">
+          <i class="pi pi-check" aria-hidden="true"></i>
+          <span>PAN Verified</span>
+        </li>
+        <li class="is-done">
+          <i class="pi pi-check" aria-hidden="true"></i>
+          <span>Bank Account Verified</span>
+        </li>
+        <li class="is-done">
+          <i class="pi pi-check" aria-hidden="true"></i>
+          <span>Application Submitted</span>
+        </li>
+        <li [class.is-active]="app.status === 'PENDING' || app.status === 'UNDER_REVIEW'">
+          <i class="pi pi-clock" aria-hidden="true"></i>
+          <span>
+            @if (app.status === 'UNDER_REVIEW') {
+              Under Admin Review
+            } @else {
+              Waiting For Admin Review
+            }
+          </span>
+        </li>
+      </ol>
+    }
+
+    <div class="lx-pending__actions">
+      <button
+        type="button"
+        class="lx-btn lx-btn--outline"
+        [class.is-loading]="refreshing()"
+        [disabled]="refreshing()"
+        (click)="refresh()"
+      >
+        Refresh Status
+      </button>
+      <a routerLink="/my-emis" class="lx-btn lx-btn--outline">Back to My EMIs</a>
+    </div>
+
+    <p class="lx-pending__note">
+      You cannot modify this application, pay down payment, or accept an offer until an admin
+      approves it. Status updates automatically every 30 seconds.
+    </p>
+  </section>
+</div>

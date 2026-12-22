@@ -1,0 +1,1096 @@
+<div class="lx-idv">
+  <p-toast position="top-center" />
+
+  <header class="lx-idv__hero">
+    <p class="lx-idv__eyebrow">LendCraft Cashfree KYC</p>
+    <h1>Identity Verification</h1>
+    <p class="lx-idv__subtitle">Complete all 7 steps powered securely by Cashfree.</p>
+    @if (!bootstrapping()) {
+      <p class="lx-idv__step-hint">{{ kycStepLabel() }}</p>
+    }
+  </header>
+
+  @if (bootstrapping()) {
+    <p-card styleClass="lx-idv__card">
+      <div class="lx-idv__skeleton" aria-live="polite" aria-busy="true">
+        <p-skeleton width="40%" height="1.25rem" styleClass="mb-3" />
+        <p-skeleton width="100%" height="3rem" styleClass="mb-3" />
+        <p-skeleton width="100%" height="12rem" />
+      </div>
+    </p-card>
+  } @else if (isKycLocked()) {
+    <p-card styleClass="lx-idv__card">
+      <div class="lx-idv__panel">
+        <div class="lx-idv__success" role="status">
+          <span class="lx-idv__success-icon" aria-hidden="true">
+            <i class="pi pi-lock"></i>
+          </span>
+          <div>
+            <strong>KYC Verified &amp; Permanently Locked</strong>
+            <p>
+              All 4 Cashfree checks and your one-time ₹399 KYC verification fee are completed. Your
+              KYC is locked and you will not be charged again.
+            </p>
+          </div>
+        </div>
+
+        <div class="lx-idv__kyc-details-card mt-4">
+          @if (digilockerKycData(); as data) {
+            @if (data.profile_image) {
+              <img
+                class="lx-idv__kyc-photo"
+                [src]="'data:image/jpeg;base64,' + data.profile_image"
+                alt="Aadhaar Photo"
+              />
+            }
+          }
+          <div class="lx-idv__kyc-info">
+            @if (digilockerKycData()?.name) {
+              <div class="lx-idv__kyc-row">
+                <span class="lx-idv__kyc-label">Verified Name</span>
+                <span class="lx-idv__kyc-val">{{ digilockerKycData()?.name }}</span>
+              </div>
+            }
+            <div class="lx-idv__kyc-row">
+              <span class="lx-idv__kyc-label">Aadhaar (DigiLocker)</span>
+              <span class="lx-idv__kyc-val">
+                {{ maskedAadhaar() || 'Verified ✓' }}
+              </span>
+            </div>
+            <div class="lx-idv__kyc-row">
+              <span class="lx-idv__kyc-label">PAN Verification</span>
+              <span class="lx-idv__kyc-val">
+                {{ maskedPan() || 'Verified ✓' }}
+              </span>
+            </div>
+            @if (creditScore() !== null && creditScore()! > 0) {
+              <div class="lx-idv__kyc-row">
+                <span class="lx-idv__kyc-label">Credit Score</span>
+                <span class="lx-idv__kyc-val">{{ creditScore() }}</span>
+              </div>
+            }
+            @if (documentsUploaded()) {
+              <div class="lx-idv__kyc-row">
+                <span class="lx-idv__kyc-label">ID Photos (Aadhaar &amp; PAN)</span>
+                <span class="lx-idv__kyc-val">Uploaded ✓</span>
+              </div>
+            }
+            <div class="lx-idv__kyc-row">
+              <span class="lx-idv__kyc-label">Bank Account</span>
+              <span class="lx-idv__kyc-val">
+                {{
+                  (verifiedBankName() ? verifiedBankName() + ' · ' : '') +
+                    (maskedBankAccount() || 'Verified ✓')
+                }}
+              </span>
+            </div>
+            @if (faceVerified()) {
+              <div class="lx-idv__kyc-row">
+                <span class="lx-idv__kyc-label">Face Liveness</span>
+                <span class="lx-idv__kyc-val">
+                  {{ faceLivenessScore() ? 'Verified (' + faceLivenessScore() + '%) ✓' : 'Verified ✓' }}
+                </span>
+              </div>
+            }
+            <div class="lx-idv__kyc-row">
+              <span class="lx-idv__kyc-label">₹399 KYC Fee</span>
+              <span class="lx-idv__kyc-val" style="color: #16a34a; font-weight: 700">
+                Paid &amp; Locked ✓
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lx-idv__summary-actions mt-4">
+          <p-button
+            type="button"
+            label="Start Shopping"
+            icon="pi pi-shopping-bag"
+            styleClass="lx-idv__btn w-full"
+            (onClick)="goToHome()"
+          />
+          <button type="button" class="lx-idv__secondary-btn" (click)="goToProfile()">
+            View My Profile
+          </button>
+          <button type="button" class="lx-idv__secondary-btn" (click)="goToSummary()">
+            Go to EMI Summary
+          </button>
+        </div>
+      </div>
+    </p-card>
+  } @else {
+    <nav class="lx-idv__stepper" aria-label="KYC Verification Steps">
+      @for (s of kycSteps; track s.num) {
+        <button
+          type="button"
+          class="lx-idv__step-pill"
+          [class.is-active]="activeStep() === s.num"
+          [class.is-done]="isStepCompleted(s.num)"
+          [disabled]="!isStepUnlocked(s.num)"
+          (click)="goToStep(s.num)"
+        >
+          <span class="lx-idv__step-badge">
+            @if (isStepCompleted(s.num)) {
+              <i class="pi pi-check" aria-hidden="true"></i>
+            } @else {
+              {{ s.num }}
+            }
+          </span>
+          <span class="lx-idv__step-name">{{ s.label }}</span>
+        </button>
+      }
+    </nav>
+
+    <p-card styleClass="lx-idv__card">
+      <!-- Step 1: Aadhaar via Cashfree DigiLocker -->
+      @if (activeStep() === 1) {
+        <div class="lx-idv__panel">
+          <div class="lx-idv__panel-head">
+            <h2>1. Aadhaar Verification (DigiLocker)</h2>
+            <p>Verify your Aadhaar securely via Cashfree &amp; Government DigiLocker.</p>
+          </div>
+
+          @if (aadhaarVerified()) {
+            <div class="lx-idv__success" role="status">
+              <span class="lx-idv__success-icon" aria-hidden="true">
+                <i class="pi pi-check"></i>
+              </span>
+              <div>
+                <strong>Aadhaar Verified via DigiLocker</strong>
+                <p>{{ maskedAadhaar() || 'XXXXXXXXXXXX' }}</p>
+              </div>
+            </div>
+
+            @if (digilockerKycData(); as data) {
+              <div class="lx-idv__kyc-details-card mt-3">
+                @if (data.profile_image) {
+                  <img
+                    class="lx-idv__kyc-photo"
+                    [src]="'data:image/jpeg;base64,' + data.profile_image"
+                    alt="Aadhaar Photo"
+                  />
+                }
+                <div class="lx-idv__kyc-info">
+                  <div class="lx-idv__kyc-row">
+                    <span class="lx-idv__kyc-label">Name</span>
+                    <span class="lx-idv__kyc-val">{{ data.name }}</span>
+                  </div>
+                  <div class="lx-idv__kyc-row">
+                    <span class="lx-idv__kyc-label">DOB</span>
+                    <span class="lx-idv__kyc-val">{{ data.dob }}</span>
+                  </div>
+                  <div class="lx-idv__kyc-row">
+                    <span class="lx-idv__kyc-label">Gender</span>
+                    <span class="lx-idv__kyc-val">{{
+                      data.gender === 'M' ? 'Male' : data.gender === 'F' ? 'Female' : data.gender
+                    }}</span>
+                  </div>
+                </div>
+              </div>
+            }
+
+            <div class="lx-idv__actions mt-4">
+              <p-button
+                type="button"
+                label="Continue to PAN Verification"
+                icon="pi pi-arrow-right"
+                iconPos="right"
+                styleClass="lx-idv__btn w-full"
+                (onClick)="goToStep(2)"
+              />
+            </div>
+          } @else {
+            <div class="lx-idv__digilocker-box mt-3">
+              <i class="pi pi-shield lx-idv__digilocker-icon"></i>
+              <h3>Cashfree DigiLocker KYC</h3>
+              <p>
+                Verify your Aadhaar securely via Government DigiLocker. No DigiLocker app needed —
+                new users can create an account &amp; verify in 30 seconds with Aadhaar OTP.
+              </p>
+
+              <div class="lx-idv__summary-actions mt-3">
+                <p-button
+                  type="button"
+                  icon="pi pi-sign-in"
+                  label="I have DigiLocker — Sign In & Verify"
+                  styleClass="lx-idv__dl-btn w-full"
+                  [loading]="verifyingAadhaar() && activeDigilockerFlow() === 'signin'"
+                  [disabled]="verifyingAadhaar()"
+                  (onClick)="startDigilocker('signin')"
+                />
+                <button
+                  type="button"
+                  class="lx-idv__secondary-btn"
+                  [disabled]="verifyingAadhaar()"
+                  (click)="startDigilocker('signup')"
+                >
+                  @if (verifyingAadhaar() && activeDigilockerFlow() === 'signup') {
+                    Opening Aadhaar OTP Signup…
+                  } @else {
+                    New to DigiLocker? Create &amp; Verify via Aadhaar OTP
+                  }
+                </button>
+              </div>
+            </div>
+
+            @if (digilockerStep() === 'redirect' || digilockerStep() === 'fetching') {
+              <div class="lx-idv__dl-redirect-alert mt-4">
+                <i class="pi pi-spin pi-spinner"></i>
+                <div class="lx-idv__dl-redirect-text">
+                  <p><strong>Awaiting DigiLocker Authorization...</strong></p>
+                  <p>Approve Aadhaar sharing in the DigiLocker window, then return here.</p>
+                  <div class="lx-idv__dl-actions">
+                    <button type="button" class="lx-idv__link-btn" (click)="checkDigilockerNow()">
+                      Check Status Now
+                    </button>
+                    <button type="button" class="lx-idv__link-btn" (click)="continueDigilockerRedirect()">
+                      Re-open DigiLocker
+                    </button>
+                  </div>
+                </div>
+              </div>
+            }
+          }
+        </div>
+      }
+
+      <!-- Step 2: PAN Verification (Cashfree) -->
+      @if (activeStep() === 2) {
+        <div class="lx-idv__panel">
+          <div class="lx-idv__panel-head">
+            <h2>2. PAN Verification</h2>
+            <p>Confirm your details and verify your PAN card securely via Cashfree.</p>
+          </div>
+
+          @if (panVerified()) {
+            <div class="lx-idv__success" [class.is-pulse]="panSuccessPulse()" role="status">
+              <span class="lx-idv__success-icon" aria-hidden="true">
+                <i class="pi pi-check"></i>
+              </span>
+              <div>
+                <strong>PAN Card Verified via Cashfree</strong>
+                <p>Name: {{ experianForm.value.first_name }} {{ experianForm.value.last_name }}</p>
+                <p>PAN: {{ maskedPan() || 'XXXXXXXXXX' }}</p>
+              </div>
+            </div>
+
+            @if (creditScore() !== null && creditScore()! > 0) {
+              <div class="lx-idv__kyc-details-card mt-3">
+                <div class="lx-idv__kyc-info">
+                  <div class="lx-idv__kyc-row">
+                    <span class="lx-idv__kyc-label">Credit Score</span>
+                    <span
+                      class="lx-idv__kyc-val"
+                      style="font-size: 1.5rem; font-weight: 700; color: var(--primary-color)"
+                    >
+                      {{ creditScore() }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            }
+
+            <div class="lx-idv__actions mt-4">
+              <p-button
+                type="button"
+                label="Continue to Upload ID Photos"
+                icon="pi pi-arrow-right"
+                iconPos="right"
+                styleClass="lx-idv__btn w-full"
+                (onClick)="goToStep(3)"
+              />
+            </div>
+          } @else {
+            <form class="lx-idv__form mt-4" [formGroup]="experianForm" (ngSubmit)="verifyPanAndCredit()">
+              <div class="grid formgrid p-fluid">
+                <div class="field col-12 md:col-6 mb-4">
+                  <div class="flex flex-column gap-2">
+                    <label for="mobile_no" class="font-semibold text-700"
+                      >Mobile No <span class="text-red-500">*</span></label
+                    >
+                    <input id="mobile_no" type="text" pInputText class="lx-idv__input w-full" formControlName="mobile_no" />
+                  </div>
+                </div>
+
+                <div class="field col-12 md:col-6 mb-4">
+                  <div class="flex flex-column gap-2">
+                    <label for="pan" class="font-semibold text-700"
+                      >PAN <span class="text-red-500">*</span></label
+                    >
+                    <input
+                      id="pan"
+                      type="text"
+                      pInputText
+                      class="lx-idv__input w-full"
+                      formControlName="pan"
+                      placeholder="ABCDE1234F"
+                      maxlength="10"
+                      (input)="onPanInput($event)"
+                      style="text-transform: uppercase"
+                    />
+                  </div>
+                  @if (experianForm.controls.pan.invalid && experianForm.controls.pan.touched) {
+                    <small class="p-error block mt-1">Enter a valid 10-character PAN number.</small>
+                  }
+                </div>
+
+                <div class="field col-12 md:col-6 mb-4">
+                  <div class="flex flex-column gap-2">
+                    <label for="first_name" class="font-semibold text-700"
+                      >First Name <span class="text-red-500">*</span></label
+                    >
+                    <input id="first_name" type="text" pInputText class="lx-idv__input w-full" formControlName="first_name" />
+                  </div>
+                </div>
+
+                <div class="field col-12 md:col-6 mb-4">
+                  <div class="flex flex-column gap-2">
+                    <label for="last_name" class="font-semibold text-700"
+                      >Last Name <span class="text-red-500">*</span></label
+                    >
+                    <input id="last_name" type="text" pInputText class="lx-idv__input w-full" formControlName="last_name" />
+                  </div>
+                </div>
+
+                <div class="field col-12 mb-4">
+                  <div class="flex flex-column gap-2">
+                    <label for="dob" class="font-semibold text-700"
+                      >Date of Birth (YYYY-MM-DD) <span class="text-red-500">*</span></label
+                    >
+                    <input id="dob" type="text" pInputText class="lx-idv__input w-full" formControlName="dob" placeholder="YYYY-MM-DD" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="lx-idv__actions mt-2">
+                <p-button
+                  type="submit"
+                  label="Verify PAN via Cashfree"
+                  [loading]="verifyingPan()"
+                  [disabled]="verifyingPan() || experianForm.invalid"
+                  icon="pi pi-check-circle"
+                  styleClass="lx-idv__btn w-full"
+                />
+              </div>
+            </form>
+          }
+        </div>
+      }
+
+      <!-- Step 3: Upload Aadhaar Front, Aadhaar Back & PAN Card Photos -->
+      @if (activeStep() === 3) {
+        <div class="lx-idv__panel" id="lx-idv-docs">
+          <div class="lx-idv__panel-head">
+            <h2>3. Upload Aadhaar &amp; PAN Photos</h2>
+            <p>Upload clear photos of your Aadhaar Card (Front &amp; Back) and PAN Card.</p>
+          </div>
+
+          @if (documentsUploaded()) {
+            <div class="lx-idv__success" [class.is-pulse]="documentsSuccessPulse()" role="status">
+              <span class="lx-idv__success-icon" aria-hidden="true">
+                <i class="pi pi-check"></i>
+              </span>
+              <div>
+                <strong>ID Document Photos Uploaded</strong>
+                <p>Aadhaar Front, Aadhaar Back, and PAN Card photos have been saved securely.</p>
+              </div>
+            </div>
+
+            @if (aadhaarFrontImage() || aadhaarBackImage() || panCardImage()) {
+              <div class="lx-idv__doc-grid mt-3">
+                @if (aadhaarFrontImage(); as img) {
+                  <div class="lx-idv__doc-card">
+                    <span class="lx-idv__doc-title">Aadhaar Front</span>
+                    <img [src]="img" alt="Aadhaar Front" class="lx-idv__doc-thumb" />
+                  </div>
+                }
+                @if (aadhaarBackImage(); as img) {
+                  <div class="lx-idv__doc-card">
+                    <span class="lx-idv__doc-title">Aadhaar Back</span>
+                    <img [src]="img" alt="Aadhaar Back" class="lx-idv__doc-thumb" />
+                  </div>
+                }
+                @if (panCardImage(); as img) {
+                  <div class="lx-idv__doc-card">
+                    <span class="lx-idv__doc-title">PAN Card</span>
+                    <img [src]="img" alt="PAN Card" class="lx-idv__doc-thumb" />
+                  </div>
+                }
+              </div>
+            }
+
+            <div class="lx-idv__actions mt-4">
+              <p-button
+                type="button"
+                label="Continue to Bank Verification"
+                icon="pi pi-arrow-right"
+                iconPos="right"
+                styleClass="lx-idv__btn w-full"
+                (onClick)="goToStep(4)"
+              />
+            </div>
+          } @else {
+            @if (documentsError(); as docErr) {
+              <div class="lx-idv__alert" role="alert">{{ docErr }}</div>
+            }
+
+            <div class="lx-idv__doc-grid mt-4">
+              <!-- Aadhaar Front -->
+              <div class="lx-idv__doc-card">
+                <span class="lx-idv__doc-title">
+                  Aadhaar Front <span class="text-red-500">*</span>
+                </span>
+                @if (aadhaarFrontImage(); as img) {
+                  <img [src]="img" alt="Aadhaar Front Preview" class="lx-idv__doc-thumb" />
+                  <div class="lx-idv__doc-actions">
+                    <label class="lx-idv__doc-change">
+                      Replace
+                      <input
+                        type="file"
+                        accept="image/jpeg,image/png,image/*"
+                        capture="environment"
+                        hidden
+                        (change)="onDocumentPhotoSelected('aadhaarFront', $event)"
+                      />
+                    </label>
+                    <button
+                      type="button"
+                      class="lx-idv__doc-remove"
+                      (click)="clearDocumentPhoto('aadhaarFront')"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                } @else {
+                  <label class="lx-idv__doc-drop">
+                    <i class="pi pi-id-card"></i>
+                    <span>Upload Aadhaar Front</span>
+                    <small>JPG or PNG · Clear photo</small>
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/*"
+                      capture="environment"
+                      hidden
+                      (change)="onDocumentPhotoSelected('aadhaarFront', $event)"
+                    />
+                  </label>
+                }
+              </div>
+
+              <!-- Aadhaar Back -->
+              <div class="lx-idv__doc-card">
+                <span class="lx-idv__doc-title">
+                  Aadhaar Back <span class="text-red-500">*</span>
+                </span>
+                @if (aadhaarBackImage(); as img) {
+                  <img [src]="img" alt="Aadhaar Back Preview" class="lx-idv__doc-thumb" />
+                  <div class="lx-idv__doc-actions">
+                    <label class="lx-idv__doc-change">
+                      Replace
+                      <input
+                        type="file"
+                        accept="image/jpeg,image/png,image/*"
+                        capture="environment"
+                        hidden
+                        (change)="onDocumentPhotoSelected('aadhaarBack', $event)"
+                      />
+                    </label>
+                    <button
+                      type="button"
+                      class="lx-idv__doc-remove"
+                      (click)="clearDocumentPhoto('aadhaarBack')"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                } @else {
+                  <label class="lx-idv__doc-drop">
+                    <i class="pi pi-id-card"></i>
+                    <span>Upload Aadhaar Back</span>
+                    <small>JPG or PNG · Address side</small>
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/*"
+                      capture="environment"
+                      hidden
+                      (change)="onDocumentPhotoSelected('aadhaarBack', $event)"
+                    />
+                  </label>
+                }
+              </div>
+
+              <!-- PAN Card -->
+              <div class="lx-idv__doc-card">
+                <span class="lx-idv__doc-title">
+                  PAN Card Photo <span class="text-red-500">*</span>
+                </span>
+                @if (panCardImage(); as img) {
+                  <img [src]="img" alt="PAN Card Preview" class="lx-idv__doc-thumb" />
+                  <div class="lx-idv__doc-actions">
+                    <label class="lx-idv__doc-change">
+                      Replace
+                      <input
+                        type="file"
+                        accept="image/jpeg,image/png,image/*"
+                        capture="environment"
+                        hidden
+                        (change)="onDocumentPhotoSelected('panCard', $event)"
+                      />
+                    </label>
+                    <button
+                      type="button"
+                      class="lx-idv__doc-remove"
+                      (click)="clearDocumentPhoto('panCard')"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                } @else {
+                  <label class="lx-idv__doc-drop">
+                    <i class="pi pi-credit-card"></i>
+                    <span>Upload PAN Card</span>
+                    <small>JPG or PNG · Front side</small>
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/*"
+                      capture="environment"
+                      hidden
+                      (change)="onDocumentPhotoSelected('panCard', $event)"
+                    />
+                  </label>
+                }
+              </div>
+            </div>
+
+            <div class="lx-idv__actions mt-4">
+              <p-button
+                type="button"
+                label="Save Photos & Continue to Bank Verification"
+                icon="pi pi-upload"
+                [loading]="uploadingDocuments()"
+                [disabled]="
+                  uploadingDocuments() ||
+                  !aadhaarFrontImage() ||
+                  !aadhaarBackImage() ||
+                  !panCardImage()
+                "
+                styleClass="lx-idv__btn w-full"
+                (onClick)="submitDocumentPhotos()"
+              />
+            </div>
+          }
+        </div>
+      }
+
+      <!-- Step 4: Bank Account Verification (Cashfree) -->
+      @if (activeStep() === 4) {
+        <div class="lx-idv__panel" id="lx-idv-bank">
+          <div class="lx-idv__panel-head">
+            <h2>4. Bank Account Verification</h2>
+            <p>Verify your bank account securely via Cashfree before Face Liveness verification.</p>
+          </div>
+
+          @if (bankVerified()) {
+            <div class="lx-idv__success" [class.is-pulse]="bankSuccessPulse()" role="status">
+              <span class="lx-idv__success-icon" aria-hidden="true">
+                <i class="pi pi-check"></i>
+              </span>
+              <div>
+                <strong>Bank Account Verified via Cashfree</strong>
+                <p>Account: {{ maskedBankAccount() || 'XXXXXXXXXXXX' }}</p>
+                <p>Bank: {{ verifiedBankName() || '—' }}</p>
+              </div>
+            </div>
+
+            <div class="lx-idv__actions mt-4">
+              <p-button
+                type="button"
+                label="Continue to Face Liveness"
+                icon="pi pi-arrow-right"
+                iconPos="right"
+                styleClass="lx-idv__btn w-full"
+                (onClick)="goToStep(5)"
+              />
+            </div>
+          } @else {
+            @if (bankFormError(); as bankErr) {
+              <div class="lx-idv__alert" role="alert">{{ bankErr }}</div>
+            }
+
+            <form class="lx-idv__form mt-4" [formGroup]="bankForm" (ngSubmit)="verifyBank()">
+              <div class="grid formgrid p-fluid">
+                <div class="field col-12 mb-4">
+                  <div class="flex flex-column gap-2">
+                    <label for="accountHolderName" class="font-semibold text-700"
+                      >Account Holder Name <span class="text-red-500">*</span></label
+                    >
+                    <input
+                      id="accountHolderName"
+                      type="text"
+                      pInputText
+                      class="lx-idv__input w-full"
+                      formControlName="accountHolderName"
+                      autocomplete="name"
+                    />
+                  </div>
+                  @if (bankForm.controls.accountHolderName.touched && bankForm.controls.accountHolderName.invalid) {
+                    <small class="p-error block mt-1">Enter account holder name (3–100 characters).</small>
+                  }
+                </div>
+
+                <div class="field col-12 mb-4">
+                  <div class="flex flex-column gap-2">
+                    <label for="bankName" class="font-semibold text-700"
+                      >Bank Name <span class="text-red-500">*</span></label
+                    >
+                    <input
+                      id="bankName"
+                      type="text"
+                      pInputText
+                      class="lx-idv__input w-full"
+                      formControlName="bankName"
+                      placeholder="State Bank of India"
+                    />
+                  </div>
+                  @if (bankForm.controls.bankName.touched && bankForm.controls.bankName.invalid) {
+                    <small class="p-error block mt-1">Bank name is required.</small>
+                  }
+                </div>
+
+                <div class="field col-12 md:col-6 mb-4">
+                  <div class="flex flex-column gap-2">
+                    <label for="accountNumber" class="font-semibold text-700"
+                      >Account Number <span class="text-red-500">*</span></label
+                    >
+                    <input
+                      id="accountNumber"
+                      type="text"
+                      pInputText
+                      class="lx-idv__input w-full"
+                      formControlName="accountNumber"
+                      inputmode="numeric"
+                      autocomplete="off"
+                      (input)="onBankAccountInput('accountNumber', $event)"
+                    />
+                  </div>
+                  @if (bankForm.controls.accountNumber.touched && bankForm.controls.accountNumber.invalid) {
+                    <small class="p-error block mt-1">Enter an 8–18 digit account number.</small>
+                  }
+                </div>
+
+                <div class="field col-12 md:col-6 mb-4">
+                  <div class="flex flex-column gap-2">
+                    <label for="confirmAccountNumber" class="font-semibold text-700"
+                      >Confirm Account Number <span class="text-red-500">*</span></label
+                    >
+                    <input
+                      id="confirmAccountNumber"
+                      type="text"
+                      pInputText
+                      class="lx-idv__input w-full"
+                      formControlName="confirmAccountNumber"
+                      inputmode="numeric"
+                      autocomplete="off"
+                      (input)="onBankAccountInput('confirmAccountNumber', $event)"
+                    />
+                  </div>
+                  @if (
+                    bankForm.controls.confirmAccountNumber.touched &&
+                    (bankForm.controls.confirmAccountNumber.invalid ||
+                      bankForm.controls.confirmAccountNumber.value !== bankForm.controls.accountNumber.value)
+                  ) {
+                    <small class="p-error block mt-1">Account numbers must match.</small>
+                  }
+                </div>
+
+                <div class="field col-12 md:col-6 mb-4">
+                  <div class="flex flex-column gap-2">
+                    <label for="ifscCode" class="font-semibold text-700"
+                      >IFSC Code <span class="text-red-500">*</span></label
+                    >
+                    <input
+                      id="ifscCode"
+                      type="text"
+                      pInputText
+                      class="lx-idv__input w-full"
+                      formControlName="ifscCode"
+                      placeholder="SBIN0001234"
+                      maxlength="11"
+                      (input)="onIfscInput($event)"
+                    />
+                  </div>
+                  @if (bankForm.controls.ifscCode.touched && bankForm.controls.ifscCode.invalid) {
+                    <small class="p-error block mt-1">Enter a valid IFSC (e.g. SBIN0001234).</small>
+                  }
+                </div>
+
+                <div class="field col-12 md:col-6 mb-4">
+                  <span class="font-semibold text-700 mb-2 block"
+                    >Account Type <span class="text-red-500">*</span></span
+                  >
+                  <div class="lx-idv__radio-row" role="radiogroup" aria-label="Account type">
+                    <label class="lx-idv__radio">
+                      <input type="radio" formControlName="accountType" value="SAVINGS" />
+                      <span>Savings</span>
+                    </label>
+                    <label class="lx-idv__radio">
+                      <input type="radio" formControlName="accountType" value="CURRENT" />
+                      <span>Current</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lx-idv__actions mt-2">
+                <p-button
+                  type="submit"
+                  label="Verify Bank Account via Cashfree"
+                  [loading]="verifyingBank()"
+                  [disabled]="verifyingBank() || bankForm.invalid"
+                  icon="pi pi-building"
+                  styleClass="lx-idv__btn w-full"
+                />
+              </div>
+            </form>
+          }
+        </div>
+      }
+
+      <!-- Step 5: Face Liveness Verification (Cashfree Secure ID) -->
+      @if (activeStep() === 5) {
+        <div class="lx-idv__panel" id="lx-idv-face">
+          <div class="lx-idv__panel-head">
+            <h2>5. Face Liveness Verification</h2>
+            <p>Capture a quick live selfie to confirm real human presence via Cashfree Face Liveness.</p>
+          </div>
+
+          @if (faceVerified()) {
+            <div class="lx-idv__success" [class.is-pulse]="faceSuccessPulse()" role="status">
+              <span class="lx-idv__success-icon" aria-hidden="true">
+                <i class="pi pi-check"></i>
+              </span>
+              <div>
+                <strong>Face Liveness Verified via Cashfree</strong>
+                <p>
+                  {{
+                    faceLivenessScore()
+                      ? 'Liveness Confidence Score: ' + faceLivenessScore() + '%'
+                      : 'Live human presence verified'
+                  }}
+                </p>
+              </div>
+            </div>
+
+            <div class="lx-idv__actions mt-4">
+              <p-button
+                type="button"
+                label="Continue to ₹399 Payment"
+                icon="pi pi-arrow-right"
+                iconPos="right"
+                styleClass="lx-idv__btn w-full"
+                (onClick)="goToStep(6)"
+              />
+            </div>
+          } @else {
+            @if (cameraError(); as camErr) {
+              <div class="lx-idv__alert" role="alert">{{ camErr }}</div>
+            }
+            @if (faceError(); as fErr) {
+              <div class="lx-idv__alert" role="alert">{{ fErr }}</div>
+            }
+
+            <div class="lx-idv__face-stage mt-3">
+              @if (cameraActive()) {
+                <div class="lx-idv__camera-frame">
+                  <video
+                    #faceVideo
+                    autoplay
+                    playsinline
+                    muted
+                    class="lx-idv__camera-video"
+                  ></video>
+                  <div class="lx-idv__face-oval" aria-hidden="true"></div>
+                </div>
+                <p class="lx-idv__face-tip">
+                  Center your face inside the oval · Good lighting · Remove masks or sunglasses
+                </p>
+                <div class="lx-idv__face-controls">
+                  <p-button
+                    type="button"
+                    label="Capture Selfie"
+                    icon="pi pi-camera"
+                    styleClass="lx-idv__btn w-full"
+                    (onClick)="captureFaceSelfie()"
+                  />
+                  <button
+                    type="button"
+                    class="lx-idv__secondary-btn"
+                    (click)="stopFaceCamera()"
+                  >
+                    Cancel Camera
+                  </button>
+                </div>
+              } @else if (capturedSelfie(); as selfie) {
+                <div class="lx-idv__camera-frame">
+                  <img [src]="selfie" alt="Captured selfie preview" class="lx-idv__camera-preview" />
+                </div>
+                <p class="lx-idv__face-tip">
+                  Review your selfie and click Verify Face Liveness to confirm with Cashfree.
+                </p>
+                <div class="lx-idv__face-controls">
+                  <p-button
+                    type="button"
+                    label="Verify Face Liveness via Cashfree"
+                    icon="pi pi-verified"
+                    [loading]="verifyingFace()"
+                    [disabled]="verifyingFace()"
+                    styleClass="lx-idv__btn w-full"
+                    (onClick)="submitFaceLiveness()"
+                  />
+                  <button
+                    type="button"
+                    class="lx-idv__secondary-btn"
+                    [disabled]="verifyingFace()"
+                    (click)="retakeFaceSelfie()"
+                  >
+                    Retake Photo
+                  </button>
+                </div>
+              } @else {
+                <div class="lx-idv__digilocker-box">
+                  <i class="pi pi-camera lx-idv__digilocker-icon"></i>
+                  <h3>Cashfree Live Selfie Check</h3>
+                  <p>
+                    Open your camera and capture a clear, front-facing selfie in bright lighting.
+                  </p>
+
+                  <p-button
+                    type="button"
+                    icon="pi pi-video"
+                    label="Start Live Camera"
+                    styleClass="lx-idv__dl-btn mt-3"
+                    [loading]="cameraStarting()"
+                    [disabled]="cameraStarting()"
+                    (onClick)="startFaceCamera()"
+                  />
+                </div>
+              }
+
+              <div class="lx-idv__face-upload mt-3">
+                <label class="lx-idv__upload-label">
+                  <i class="pi pi-upload" aria-hidden="true"></i>
+                  <span>Or capture / upload a selfie photo</span>
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/*"
+                    capture="user"
+                    hidden
+                    (change)="onSelfieFileSelected($event)"
+                  />
+                </label>
+              </div>
+            </div>
+          }
+        </div>
+      }
+
+      <!-- Step 6: ₹399 KYC Fee Payment (Cashfree) -->
+      @if (activeStep() === 6) {
+        <div class="lx-idv__panel">
+          <div class="lx-idv__panel-head">
+            <h2>6. KYC Verification Fee (₹399)</h2>
+            <p>Pay the one-time ₹399 KYC verification fee through Cashfree to complete your KYC.</p>
+          </div>
+
+          @if (kycFeePaid()) {
+            <div class="lx-idv__success" role="status">
+              <span class="lx-idv__success-icon" aria-hidden="true">
+                <i class="pi pi-check"></i>
+              </span>
+              <div>
+                <strong>₹399 KYC Fee Paid via Cashfree</strong>
+                <p>{{ kycFeePaidAt() ? 'Payment verified and recorded' : 'Verified' }}</p>
+              </div>
+            </div>
+
+            <div class="lx-idv__actions mt-4">
+              <p-button
+                type="button"
+                label="Continue to Summary"
+                icon="pi pi-arrow-right"
+                iconPos="right"
+                styleClass="lx-idv__btn w-full"
+                (onClick)="goToStep(7)"
+              />
+            </div>
+          } @else {
+            <div class="lx-idv__kyc-details-card mt-3">
+              <div class="lx-idv__kyc-info">
+                <div class="lx-idv__kyc-row">
+                  <span class="lx-idv__kyc-label">Purpose</span>
+                  <span class="lx-idv__kyc-val">One-time KYC Verification Fee</span>
+                </div>
+                <div class="lx-idv__kyc-row">
+                  <span class="lx-idv__kyc-label">Payment Gateway</span>
+                  <span class="lx-idv__kyc-val">Cashfree Secure Checkout</span>
+                </div>
+                <div class="lx-idv__kyc-row">
+                  <span class="lx-idv__kyc-label">Methods</span>
+                  <span class="lx-idv__kyc-val">UPI · Cards · NetBanking</span>
+                </div>
+                <div class="lx-idv__kyc-row">
+                  <span class="lx-idv__kyc-label">Amount Payable</span>
+                  <span class="lx-idv__fee-amount">₹399</span>
+                </div>
+              </div>
+            </div>
+
+            @if (kycFeeError(); as feeErr) {
+              <div class="lx-idv__alert" role="alert">{{ feeErr }}</div>
+            }
+
+            <div class="lx-idv__actions mt-4">
+              <p-button
+                type="button"
+                label="Pay ₹399 via Cashfree"
+                icon="pi pi-credit-card"
+                [loading]="kycFeeLoading()"
+                [disabled]="kycFeeLoading() || !bankVerified() || !faceVerified()"
+                styleClass="lx-idv__btn w-full"
+                (onClick)="payKycFee()"
+              />
+            </div>
+
+            @if (kycFeeOrderId()) {
+              <div class="lx-idv__actions mt-2">
+                <button
+                  type="button"
+                  class="lx-idv__secondary-btn"
+                  [disabled]="kycFeeLoading()"
+                  (click)="recheckKycFeeStatus()"
+                >
+                  Already Paid? Check Payment Status
+                </button>
+              </div>
+            }
+          }
+        </div>
+      }
+
+      <!-- Step 7: Summary & Complete KYC -->
+      @if (activeStep() === 7) {
+        <div class="lx-idv__panel">
+          <div class="lx-idv__panel-head">
+            <h2>7. KYC Summary &amp; Completion</h2>
+            <p>Review your Cashfree verification checks and finalize your KYC.</p>
+          </div>
+
+          <div class="lx-idv__kyc-details-card mt-3">
+            <div class="lx-idv__kyc-info">
+              <div class="lx-idv__kyc-row">
+                <span class="lx-idv__kyc-label">Aadhaar (DigiLocker)</span>
+                <span class="lx-idv__kyc-val">
+                  {{ aadhaarVerified() ? (maskedAadhaar() || 'Verified ✓') : 'Pending' }}
+                </span>
+              </div>
+              <div class="lx-idv__kyc-row">
+                <span class="lx-idv__kyc-label">PAN Verification</span>
+                <span class="lx-idv__kyc-val">
+                  {{ panVerified() ? (maskedPan() || 'Verified ✓') : 'Pending' }}
+                </span>
+              </div>
+              <div class="lx-idv__kyc-row">
+                <span class="lx-idv__kyc-label">ID Photos (Aadhaar &amp; PAN)</span>
+                <span class="lx-idv__kyc-val">
+                  {{ documentsUploaded() ? 'Uploaded ✓' : 'Pending' }}
+                </span>
+              </div>
+              @if (creditScore() !== null && creditScore()! > 0) {
+                <div class="lx-idv__kyc-row">
+                  <span class="lx-idv__kyc-label">Credit Score</span>
+                  <span class="lx-idv__kyc-val">{{ creditScore() }}</span>
+                </div>
+              }
+              <div class="lx-idv__kyc-row">
+                <span class="lx-idv__kyc-label">Bank Account</span>
+                <span class="lx-idv__kyc-val">
+                  {{
+                    bankVerified()
+                      ? ((verifiedBankName() ? verifiedBankName() + ' · ' : '') +
+                        (maskedBankAccount() || 'Verified ✓'))
+                      : 'Pending'
+                  }}
+                </span>
+              </div>
+              <div class="lx-idv__kyc-row">
+                <span class="lx-idv__kyc-label">Face Liveness</span>
+                <span class="lx-idv__kyc-val">
+                  {{
+                    faceVerified()
+                      ? (faceLivenessScore() ? 'Verified (' + faceLivenessScore() + '%) ✓' : 'Verified ✓')
+                      : 'Pending'
+                  }}
+                </span>
+              </div>
+              <div class="lx-idv__kyc-row">
+                <span class="lx-idv__kyc-label">₹399 KYC Fee</span>
+                <span class="lx-idv__kyc-val">
+                  {{ kycFeePaid() ? 'Paid via Cashfree ✓' : 'Pending' }}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          @if (kycCompleted()) {
+            <div class="lx-idv__success mt-4" role="status">
+              <span class="lx-idv__success-icon" aria-hidden="true">
+                <i class="pi pi-verified"></i>
+              </span>
+              <div>
+                <strong>KYC Verified &amp; Completed!</strong>
+                <p>Your account is ready for shopping and flexible EMI options.</p>
+              </div>
+            </div>
+
+            <div class="lx-idv__summary-actions mt-4">
+              @if (appReturnUrl()) {
+                <p-button
+                  type="button"
+                  label="Return to LendCraft App"
+                  icon="pi pi-mobile"
+                  styleClass="lx-idv__btn w-full"
+                  (onClick)="returnToMobileApp()"
+                />
+              }
+              <p-button
+                type="button"
+                label="Start Shopping"
+                icon="pi pi-shopping-bag"
+                styleClass="lx-idv__btn w-full"
+                (onClick)="goToHome()"
+              />
+              <button type="button" class="lx-idv__secondary-btn" (click)="goToProfile()">
+                View My Profile
+              </button>
+              <button type="button" class="lx-idv__secondary-btn" (click)="goToSummary()">
+                Go to EMI Summary
+              </button>
+            </div>
+          } @else {
+            <div class="lx-idv__actions mt-4">
+              <p-button
+                type="button"
+                label="Complete KYC"
+                icon="pi pi-check-circle"
+                [loading]="completingKyc()"
+                [disabled]="!aadhaarVerified() || !panVerified() || !bankVerified() || !kycFeePaid() || completingKyc()"
+                styleClass="lx-idv__btn w-full"
+                (onClick)="completeKyc()"
+              />
+            </div>
+          }
+        </div>
+      }
+    </p-card>
+  }
+</div>

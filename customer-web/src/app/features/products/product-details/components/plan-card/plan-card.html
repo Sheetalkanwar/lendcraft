@@ -1,0 +1,23 @@
+@let item = plan();
+
+<button
+  type="button"
+  class="lx-plan"
+  [class.is-active]="selected()"
+  [class.is-recommended]="item.recommended"
+  [attr.aria-pressed]="selected()"
+  (click)="onSelect()"
+>
+  @if (item.recommended) {
+    <span class="lx-plan__ribbon">Recommended</span>
+  }
+
+  <strong class="lx-plan__months">{{ item.months }} Months</strong>
+  <span class="lx-plan__emi">
+    {{ formatInr(item.monthlyEmi) }}
+    <small>/month</small>
+  </span>
+  <span class="lx-plan__fee">Service Charge {{ formatInr(item.serviceCharge) }}</span>
+  <span class="lx-plan__fee">Delivery Charge {{ formatInr(item.deliveryCharge) }}</span>
+  <span class="lx-plan__total">Total Payable {{ formatInr(item.totalPayable) }}</span>
+</button>

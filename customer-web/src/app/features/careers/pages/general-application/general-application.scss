@@ -1,0 +1,139 @@
+:host {
+  display: block;
+}
+
+.lx-general-app {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  max-width: 860px;
+  margin: 0 auto;
+  padding-bottom: 2rem;
+}
+
+.lx-general-app__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: fit-content;
+  color: var(--lx-color-primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.lx-general-app__form,
+.lx-general-app__done {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: #ffffff;
+  border: 1px solid #e8eaee;
+  border-radius: 1rem;
+  box-shadow: 0 4px 14px rgba(13, 59, 62, 0.05), 0 1px 2px rgba(17, 24, 39, 0.04);
+}
+
+.lx-general-app__intro {
+  h1 {
+    margin: 0;
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    font-weight: 700;
+    color: var(--lx-color-primary);
+  }
+
+  p {
+    margin: 0.45rem 0 0;
+    font-size: 0.925rem;
+    line-height: 1.55;
+    color: var(--lx-color-text-secondary);
+  }
+}
+
+.lx-general-app__banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+
+  p {
+    margin: 0;
+  }
+
+  &--error {
+    background: rgba(239, 68, 68, 0.08);
+    color: #b91c1c;
+    border: 1px solid rgba(239, 68, 68, 0.22);
+  }
+}
+
+.lx-general-app__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.15rem;
+}
+
+.lx-general-app__full {
+  grid-column: 1 / -1;
+}
+
+.lx-general-app__textarea {
+  min-height: 8rem;
+  resize: vertical;
+  line-height: 1.5;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.lx-general-app__actions {
+  display: flex;
+  justify-content: flex-start;
+
+  .lx-btn {
+    min-width: 12rem;
+  }
+}
+
+.lx-general-app__done {
+  align-items: flex-start;
+
+  i {
+    font-size: 2rem;
+    color: #059669;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 1.45rem;
+    color: var(--lx-color-primary);
+  }
+
+  p {
+    margin: 0;
+    color: var(--lx-color-text-secondary);
+    line-height: 1.55;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .lx-general-app__form,
+  .lx-general-app__done {
+    padding: 1.15rem;
+  }
+
+  .lx-general-app__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lx-general-app__actions .lx-btn,
+  .lx-general-app__done .lx-btn {
+    width: 100%;
+  }
+}

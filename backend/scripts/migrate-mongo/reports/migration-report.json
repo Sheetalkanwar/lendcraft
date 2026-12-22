@@ -1,0 +1,943 @@
+{
+  "mongoOk": true,
+  "dbName": "lendcraft",
+  "collectionsCreated": 57,
+  "tablesInspected": 76,
+  "sourcesRead": 43,
+  "recordsRead": 1079,
+  "recordsMigrated": 1075,
+  "recordsMerged": 0,
+  "recordsSkipped": 6,
+  "recordsFailed": 3,
+  "conflicts": [
+    {
+      "collection": "brands",
+      "id": "brand-apple",
+      "error": "E11000 duplicate key error collection: lendcraft.brands index: name_1 dup key: { name: \"Apple\" }",
+      "type": "WRITE_FAILED"
+    },
+    {
+      "collection": "brands",
+      "id": "brand-samsung",
+      "error": "E11000 duplicate key error collection: lendcraft.brands index: name_1 dup key: { name: \"Samsung\" }",
+      "type": "WRITE_FAILED"
+    },
+    {
+      "collection": "brands",
+      "id": "brand-sony",
+      "error": "E11000 duplicate key error collection: lendcraft.brands index: name_1 dup key: { name: \"Sony\" }",
+      "type": "WRITE_FAILED"
+    }
+  ],
+  "collections": [
+    "users",
+    "profiles",
+    "roles",
+    "otps",
+    "refresh_tokens",
+    "addresses",
+    "products",
+    "product_emi_plans",
+    "categories",
+    "sub_categories",
+    "brands",
+    "banners",
+    "cart_items",
+    "wishlist_items",
+    "reviews",
+    "orders",
+    "order_items",
+    "orderTracking",
+    "paymentTransaction",
+    "emi_applications",
+    "emi_details",
+    "emi_plans",
+    "loanAccount",
+    "emi_schedules",
+    "customer_kyc",
+    "customerVerification",
+    "aadhaarVerification",
+    "panVerification",
+    "bankVerification",
+    "mobileVerification",
+    "digilocker_reports",
+    "experian_reports",
+    "notification",
+    "audit_log",
+    "autopayMandate",
+    "checkoutSession",
+    "supportTicket",
+    "fi_cases",
+    "job_openings",
+    "job_applications",
+    "general_applications",
+    "dealers",
+    "suppliers",
+    "manufacturers",
+    "warehouses",
+    "product_attributes",
+    "product_attribute_values",
+    "product_variants",
+    "product_variant_attributes",
+    "product_dealers",
+    "product_suppliers",
+    "product_photos",
+    "branches",
+    "pincodes",
+    "wholesalers",
+    "delivery_partners",
+    "delivery_zones"
+  ],
+  "validation": [
+    {
+      "collection": "users",
+      "sourceCounts": {
+        "users": 20
+      },
+      "mongoCount": 21,
+      "migrated": 14,
+      "failed": 0,
+      "status": "DUPLICATE"
+    },
+    {
+      "collection": "profiles",
+      "sourceCounts": {
+        "profiles": 56,
+        "user_profiles": 0
+      },
+      "mongoCount": 48,
+      "migrated": 56,
+      "failed": 0,
+      "status": "MISSING"
+    },
+    {
+      "collection": "roles",
+      "sourceCounts": {
+        "roles": 0
+      },
+      "mongoCount": 5,
+      "migrated": 5,
+      "failed": 0,
+      "status": "MATCHED"
+    },
+    {
+      "collection": "otps",
+      "sourceCounts": {
+        "otps": 0
+      },
+      "mongoCount": 4,
+      "migrated": 0,
+      "failed": 0,
+      "status": "MATCHED"
+    },
+    {
+      "collection": "refresh_tokens",
+      "sourceCounts": {
+        "refresh_tokens": 0
+      },
+      "mongoCount": 18,
+      "migrated": 0,
+      "failed": 0,
+      "status": "MATCHED"
+    },
+    {
+      "collection": "addresses",
+      "sourceCounts": {
+        "addresses": 23,
+        "user_addresses": 0,
+        "userAddress": 1
+      },
+      "mongoCount": 26,
+      "migrated": 24,
+      "failed": 0,
+      "status": "DUPLICATE"
+    },
+    {
+      "collection": "products",
+      "sourceCounts": {
+        "products": 1
+      },
+      "mongoCount": 3,
+      "migrated": 1,
+      "failed": 0,
+      "status": "DUPLICATE"
+    },
+    {
+      "collection": "product_emi_plans",
+      "sourceCounts": {
+        "product_emi_plans": 3
+      },
+      "mongoCount": 7,
+      "migrated": 3,
+      "failed": 0,
+      "status": "DUPLICATE"
+    },
+    {
+      "collection": "categories",
+      "sourceCounts": {
+        "categories": 6
+      },
+      "mongoCount": 9,
+      "migrated": 6,
+      "failed": 0,
+      "status": "DUPLICATE"
+    },
+    {
+      "collection": "sub_categories",
+      "sourceCounts": {
+        "sub_categories": 0
+      },
+      "mongoCount": 9,
+      "migrated": 0,
+      "failed": 0,
+      "status": "MATCHED"
+    },
+    {
+      "collection": "brands",
+      "sourceCounts": {
+        "brands": 4
+      },
+      "mongoCount": 12,
+      "migrated": 1,
+      "failed": 3,
+      "status": "DUPLICATE"
+    },
+    {
+      "collection": "banners",
+      "sourceCounts": {
+        "banners": 4
+      },
+      "mongoCount": 6,
+      "migrated": 4,
+      "failed": 0,
+      "status": "DUPLICATE"
+    },
+    {
+      "collection": "cart_items",
+      "sourceCounts": {
+        "cart_items": 2
+      },
+      "mongoCount": 2,
+      "migrated": 2,
+      "failed": 0,
+      "status": "MATCHED"
+    },
+    {
+      "collection": "wishlist_items",
+      "sourceCounts": {
+        "wishlist_items": 1
+      },
+      "mongoCount": 1,
+      "migrated": 1,
+      "failed": 0,
+      "status": "MATCHED"
+    },
+    {
+      "collection": "reviews",
+      "sourceCounts": {
+        "reviews": 0,
+        "product_reviews": 0
+      },
+      "mongoCount": 0,
+      "migrated": 0,
+      "failed": 0,
+      "status": "MATCHED"
+    },
+    {
+      "collection": "orders",
+      "sourceCounts": {
+        "orders": 38
+      },
+      "mongoCount": 38,
+      "migrated": 38,
+      "failed": 0,
+      "status": "MATCHED"
+    },
+    {
+      "collection": "order_items",
+      "sourceCounts": {
+        "order_items": 0
+      },
+      "mongoCount": 0,
+      "migrated": 0,
+      "failed": 0,
+      "status": "MATCHED"
+    },
+    {
+      "collection": "orderTracking",
+      "sourceCounts": {
+        "orderTracking": 8,
+        "order_tracking": 0
+      },
+      "mongoCount": 10,
+      "migrated": 8,
+      "failed": 0,
+      "status": "DUPLICATE"
+    },
+    {
+      "collection": "paymentTransaction",
+      "sourceCounts": {
+        "paymentTransaction": 5,
+        "payment_transactions": 0
+      },
+      "mongoCount": 7,
+      "migrated": 5,
+      "failed": 0,
+      "status": "DUPLICATE"
+    },
+    {
+      "collection": "emi_applications",
+      "sourceCounts": {
+        "emi_applications": 2
+      },
+      "mongoCount": 2,
+      "migrated": 2,
+      "failed": 0,
+      "status": "MATCHED"
+    },
+    {
+      "collection": "emi_details",
+      "sourceCounts": {
+        "emi_details": 0
+      },
+      "mongoCount": 0,
+      "migrated": 0,
+      "failed": 0,
+      "status": "MATCHED"
+    },
+    {
+      "collection": "emi_plans",
+      "sourceCounts": {
+        "emi_plans": 0
+      },
+      "mongoCount": 0,
+      "migrated": 0,
+      "failed": 0,
+      "status": "MATCHED"
+    },
+    {
+      "collection": "loanAccount",
+      "sourceCounts": {
+        "loanAccount": 3,
+        "loan_accounts": 0
+      },
+      "mongoCount": 3,
+      "migrated": 3,
+      "failed": 0,
+      "status": "MATCHED"
+    },
+    {
+      "collection": "emi_schedules",
+      "sourceCounts": {
+        "emi_schedules": 22,
+        "emi_schedule": 0
+      },
+      "mongoCount": 22,
+      "migrated": 22,
+      "failed": 0,
+      "status": "MATCHED"
+    },
+    {
+      "collection": "customer_kyc",
+      "sourceCounts": {
+        "customer_kyc": 5,
+        "kyc": 0
+      },
+      "mongoCount": 7,
+      "migrated": 5,
+      "failed": 0,
+      "status": "DUPLICATE"
+    },
+    {
+      "collection": "customerVerification",
+      "sourceCounts": {
+        "customerVerification": 5,
+        "customer_verifications": 0
+      },
+      "mongoCount": 6,
+      "migrated": 5,
+      "failed": 0,
+      "status": "DUPLICATE"
+    },
+    {
+      "collection": "aadhaarVerification",
+      "sourceCounts": {
+        "aadhaarVerification": 2,
+        "aadhaar_verifications": 0
+      },
+      "mongoCount": 2,
+      "migrated": 2,
+      "failed": 0,
+      "status": "MATCHED"
+    },
+    {
+      "collection": "panVerification",
+      "sourceCounts": {
+        "panVerification": 2,
+        "pan_verifications": 0
+      },
+      "mongoCount": 2,
+      "migrated": 2,
+      "failed": 0,
+      "status": "MATCHED"
+    },
+    {
+      "collection": "bankVerification",
+      "sourceCounts": {
+        "bankVerification": 0,
+        "bank_verifications": 0
+      },
+      "mongoCount": 0,
+      "migrated": 0,
+      "failed": 0,
+      "status": "MATCHED"
+    },
+    {
+      "collection": "mobileVerification",
+      "sourceCounts": {
+        "mobileVerification": 2,
+        "mobile_verifications": 0
+      },
+      "mongoCount": 2,
+      "migrated": 2,
+      "failed": 0,
+      "status": "MATCHED"
+    },
+    {
+      "collection": "digilocker_reports",
+      "sourceCounts": {
+        "digilocker_reports": 10
+      },
+      "mongoCount": 12,
+      "migrated": 10,
+      "failed": 0,
+      "status": "DUPLICATE"
+    },
+    {
+      "collection": "experian_reports",
+      "sourceCounts": {
+        "experian_reports": 0
+      },
+      "mongoCount": 0,
+      "migrated": 0,
+      "failed": 0,
+      "status": "MATCHED"
+    },
+    {
+      "collection": "notification",
+      "sourceCounts": {
+        "notification": 77,
+        "notifications": 0
+      },
+      "mongoCount": 90,
+      "migrated": 77,
+      "failed": 0,
+      "status": "DUPLICATE"
+    },
+    {
+      "collection": "audit_log",
+      "sourceCounts": {
+        "audit_log": 766,
+        "audit_logs": 0
+      },
+      "mongoCount": 841,
+      "migrated": 766,
+      "failed": 0,
+      "status": "DUPLICATE"
+    },
+    {
+      "collection": "autopayMandate",
+      "sourceCounts": {
+        "autopayMandate": 2,
+        "autopay_mandates": 0
+      },
+      "mongoCount": 2,
+      "migrated": 2,
+      "failed": 0,
+      "status": "MATCHED"
+    },
+    {
+      "collection": "checkoutSession",
+      "sourceCounts": {
+        "checkoutSession": 0,
+        "checkout_sessions": 0
+      },
+      "mongoCount": 0,
+      "migrated": 0,
+      "failed": 0,
+      "status": "MATCHED"
+    },
+    {
+      "collection": "supportTicket",
+      "sourceCounts": {
+        "supportTicket": 0,
+        "support_tickets": 0
+      },
+      "mongoCount": 0,
+      "migrated": 0,
+      "failed": 0,
+      "status": "MATCHED"
+    },
+    {
+      "collection": "fi_cases",
+      "sourceCounts": {
+        "fi_cases": 3
+      },
+      "mongoCount": 4,
+      "migrated": 3,
+      "failed": 0,
+      "status": "DUPLICATE"
+    },
+    {
+      "collection": "job_openings",
+      "sourceCounts": {
+        "job_openings": 0
+      },
+      "mongoCount": 0,
+      "migrated": 0,
+      "failed": 0,
+      "status": "MATCHED"
+    },
+    {
+      "collection": "job_applications",
+      "sourceCounts": {
+        "job_applications": 0
+      },
+      "mongoCount": 0,
+      "migrated": 0,
+      "failed": 0,
+      "status": "MATCHED"
+    },
+    {
+      "collection": "general_applications",
+      "sourceCounts": {
+        "general_applications": 0
+      },
+      "mongoCount": 0,
+      "migrated": 0,
+      "failed": 0,
+      "status": "MATCHED"
+    },
+    {
+      "collection": "dealers",
+      "sourceCounts": {
+        "dealers": 2
+      },
+      "mongoCount": 6,
+      "migrated": 2,
+      "failed": 0,
+      "status": "DUPLICATE"
+    },
+    {
+      "collection": "suppliers",
+      "sourceCounts": {
+        "suppliers": 2
+      },
+      "mongoCount": 5,
+      "migrated": 2,
+      "failed": 0,
+      "status": "DUPLICATE"
+    },
+    {
+      "collection": "manufacturers",
+      "sourceCounts": {
+        "manufacturers": 0
+      },
+      "mongoCount": 4,
+      "migrated": 0,
+      "failed": 0,
+      "status": "MATCHED"
+    },
+    {
+      "collection": "warehouses",
+      "sourceCounts": {
+        "warehouses": 2
+      },
+      "mongoCount": 6,
+      "migrated": 2,
+      "failed": 0,
+      "status": "DUPLICATE"
+    },
+    {
+      "collection": "product_attributes",
+      "sourceCounts": {
+        "product_attributes": 0
+      },
+      "mongoCount": 6,
+      "migrated": 0,
+      "failed": 0,
+      "status": "MATCHED"
+    },
+    {
+      "collection": "product_attribute_values",
+      "sourceCounts": {
+        "product_attribute_values": 0
+      },
+      "mongoCount": 35,
+      "migrated": 0,
+      "failed": 0,
+      "status": "MATCHED"
+    },
+    {
+      "collection": "product_variants",
+      "sourceCounts": {
+        "product_variants": 0
+      },
+      "mongoCount": 0,
+      "migrated": 0,
+      "failed": 0,
+      "status": "MATCHED"
+    },
+    {
+      "collection": "product_variant_attributes",
+      "sourceCounts": {
+        "product_variant_attributes": 0
+      },
+      "mongoCount": 0,
+      "migrated": 0,
+      "failed": 0,
+      "status": "MATCHED"
+    },
+    {
+      "collection": "product_dealers",
+      "sourceCounts": {
+        "product_dealers": 0
+      },
+      "mongoCount": 0,
+      "migrated": 0,
+      "failed": 0,
+      "status": "MATCHED"
+    },
+    {
+      "collection": "product_suppliers",
+      "sourceCounts": {
+        "product_suppliers": 0
+      },
+      "mongoCount": 0,
+      "migrated": 0,
+      "failed": 0,
+      "status": "MATCHED"
+    },
+    {
+      "collection": "product_photos",
+      "sourceCounts": {
+        "product_photos": 0
+      },
+      "mongoCount": 0,
+      "migrated": 0,
+      "failed": 0,
+      "status": "MATCHED"
+    },
+    {
+      "collection": "branches",
+      "sourceCounts": {
+        "branches": 0
+      },
+      "mongoCount": 0,
+      "migrated": 0,
+      "failed": 0,
+      "status": "MATCHED"
+    },
+    {
+      "collection": "pincodes",
+      "sourceCounts": {
+        "pincodes": 0
+      },
+      "mongoCount": 0,
+      "migrated": 0,
+      "failed": 0,
+      "status": "MATCHED"
+    },
+    {
+      "collection": "wholesalers",
+      "sourceCounts": {
+        "wholesalers": 0
+      },
+      "mongoCount": 0,
+      "migrated": 0,
+      "failed": 0,
+      "status": "MATCHED"
+    },
+    {
+      "collection": "delivery_partners",
+      "sourceCounts": {
+        "delivery_partners": 0
+      },
+      "mongoCount": 0,
+      "migrated": 0,
+      "failed": 0,
+      "status": "MATCHED"
+    },
+    {
+      "collection": "delivery_zones",
+      "sourceCounts": {
+        "delivery_zones": 0
+      },
+      "mongoCount": 0,
+      "migrated": 0,
+      "failed": 0,
+      "status": "MATCHED"
+    }
+  ],
+  "merges": [
+    {
+      "mongo": "profiles",
+      "sources": [
+        "profiles",
+        "user_profiles"
+      ],
+      "sourceCounts": {
+        "profiles": 56,
+        "user_profiles": 0
+      },
+      "mergeReason": "Same business entity; prefer runtime name + denser/newer row",
+      "conflictRule": "NON-NULL denser > sparser; then newer updatedAt/createdAt; conflicts logged"
+    },
+    {
+      "mongo": "addresses",
+      "sources": [
+        "addresses",
+        "user_addresses",
+        "userAddress"
+      ],
+      "sourceCounts": {
+        "addresses": 23,
+        "user_addresses": 0,
+        "userAddress": 1
+      },
+      "mergeReason": "Same business entity; prefer runtime name + denser/newer row",
+      "conflictRule": "NON-NULL denser > sparser; then newer updatedAt/createdAt; conflicts logged"
+    },
+    {
+      "mongo": "reviews",
+      "sources": [
+        "reviews",
+        "product_reviews"
+      ],
+      "sourceCounts": {
+        "reviews": 0,
+        "product_reviews": 0
+      },
+      "mergeReason": "Same business entity; prefer runtime name + denser/newer row",
+      "conflictRule": "NON-NULL denser > sparser; then newer updatedAt/createdAt; conflicts logged"
+    },
+    {
+      "mongo": "orderTracking",
+      "sources": [
+        "orderTracking",
+        "order_tracking"
+      ],
+      "sourceCounts": {
+        "orderTracking": 8,
+        "order_tracking": 0
+      },
+      "mergeReason": "Same business entity; prefer runtime name + denser/newer row",
+      "conflictRule": "NON-NULL denser > sparser; then newer updatedAt/createdAt; conflicts logged"
+    },
+    {
+      "mongo": "paymentTransaction",
+      "sources": [
+        "paymentTransaction",
+        "payment_transactions"
+      ],
+      "sourceCounts": {
+        "paymentTransaction": 5,
+        "payment_transactions": 0
+      },
+      "mergeReason": "Same business entity; prefer runtime name + denser/newer row",
+      "conflictRule": "NON-NULL denser > sparser; then newer updatedAt/createdAt; conflicts logged"
+    },
+    {
+      "mongo": "loanAccount",
+      "sources": [
+        "loanAccount",
+        "loan_accounts"
+      ],
+      "sourceCounts": {
+        "loanAccount": 3,
+        "loan_accounts": 0
+      },
+      "mergeReason": "Same business entity; prefer runtime name + denser/newer row",
+      "conflictRule": "NON-NULL denser > sparser; then newer updatedAt/createdAt; conflicts logged"
+    },
+    {
+      "mongo": "emi_schedules",
+      "sources": [
+        "emi_schedules",
+        "emi_schedule"
+      ],
+      "sourceCounts": {
+        "emi_schedules": 22,
+        "emi_schedule": 0
+      },
+      "mergeReason": "Same business entity; prefer runtime name + denser/newer row",
+      "conflictRule": "NON-NULL denser > sparser; then newer updatedAt/createdAt; conflicts logged"
+    },
+    {
+      "mongo": "customer_kyc",
+      "sources": [
+        "customer_kyc",
+        "kyc"
+      ],
+      "sourceCounts": {
+        "customer_kyc": 5,
+        "kyc": 0
+      },
+      "mergeReason": "Same business entity; prefer runtime name + denser/newer row",
+      "conflictRule": "NON-NULL denser > sparser; then newer updatedAt/createdAt; conflicts logged"
+    },
+    {
+      "mongo": "customerVerification",
+      "sources": [
+        "customerVerification",
+        "customer_verifications"
+      ],
+      "sourceCounts": {
+        "customerVerification": 5,
+        "customer_verifications": 0
+      },
+      "mergeReason": "Same business entity; prefer runtime name + denser/newer row",
+      "conflictRule": "NON-NULL denser > sparser; then newer updatedAt/createdAt; conflicts logged"
+    },
+    {
+      "mongo": "aadhaarVerification",
+      "sources": [
+        "aadhaarVerification",
+        "aadhaar_verifications"
+      ],
+      "sourceCounts": {
+        "aadhaarVerification": 2,
+        "aadhaar_verifications": 0
+      },
+      "mergeReason": "Same business entity; prefer runtime name + denser/newer row",
+      "conflictRule": "NON-NULL denser > sparser; then newer updatedAt/createdAt; conflicts logged"
+    },
+    {
+      "mongo": "panVerification",
+      "sources": [
+        "panVerification",
+        "pan_verifications"
+      ],
+      "sourceCounts": {
+        "panVerification": 2,
+        "pan_verifications": 0
+      },
+      "mergeReason": "Same business entity; prefer runtime name + denser/newer row",
+      "conflictRule": "NON-NULL denser > sparser; then newer updatedAt/createdAt; conflicts logged"
+    },
+    {
+      "mongo": "bankVerification",
+      "sources": [
+        "bankVerification",
+        "bank_verifications"
+      ],
+      "sourceCounts": {
+        "bankVerification": 0,
+        "bank_verifications": 0
+      },
+      "mergeReason": "Same business entity; prefer runtime name + denser/newer row",
+      "conflictRule": "NON-NULL denser > sparser; then newer updatedAt/createdAt; conflicts logged"
+    },
+    {
+      "mongo": "mobileVerification",
+      "sources": [
+        "mobileVerification",
+        "mobile_verifications"
+      ],
+      "sourceCounts": {
+        "mobileVerification": 2,
+        "mobile_verifications": 0
+      },
+      "mergeReason": "Same business entity; prefer runtime name + denser/newer row",
+      "conflictRule": "NON-NULL denser > sparser; then newer updatedAt/createdAt; conflicts logged"
+    },
+    {
+      "mongo": "notification",
+      "sources": [
+        "notification",
+        "notifications"
+      ],
+      "sourceCounts": {
+        "notification": 77,
+        "notifications": 0
+      },
+      "mergeReason": "Same business entity; prefer runtime name + denser/newer row",
+      "conflictRule": "NON-NULL denser > sparser; then newer updatedAt/createdAt; conflicts logged"
+    },
+    {
+      "mongo": "audit_log",
+      "sources": [
+        "audit_log",
+        "audit_logs"
+      ],
+      "sourceCounts": {
+        "audit_log": 766,
+        "audit_logs": 0
+      },
+      "mergeReason": "Same business entity; prefer runtime name + denser/newer row",
+      "conflictRule": "NON-NULL denser > sparser; then newer updatedAt/createdAt; conflicts logged"
+    },
+    {
+      "mongo": "autopayMandate",
+      "sources": [
+        "autopayMandate",
+        "autopay_mandates"
+      ],
+      "sourceCounts": {
+        "autopayMandate": 2,
+        "autopay_mandates": 0
+      },
+      "mergeReason": "Same business entity; prefer runtime name + denser/newer row",
+      "conflictRule": "NON-NULL denser > sparser; then newer updatedAt/createdAt; conflicts logged"
+    },
+    {
+      "mongo": "checkoutSession",
+      "sources": [
+        "checkoutSession",
+        "checkout_sessions"
+      ],
+      "sourceCounts": {
+        "checkoutSession": 0,
+        "checkout_sessions": 0
+      },
+      "mergeReason": "Same business entity; prefer runtime name + denser/newer row",
+      "conflictRule": "NON-NULL denser > sparser; then newer updatedAt/createdAt; conflicts logged"
+    },
+    {
+      "mongo": "supportTicket",
+      "sources": [
+        "supportTicket",
+        "support_tickets"
+      ],
+      "sourceCounts": {
+        "supportTicket": 0,
+        "support_tickets": 0
+      },
+      "mergeReason": "Same business entity; prefer runtime name + denser/newer row",
+      "conflictRule": "NON-NULL denser > sparser; then newer updatedAt/createdAt; conflicts logged"
+    }
+  ],
+  "legacyExcluded": [
+    "user_profiles",
+    "user_addresses",
+    "kyc",
+    "audit_logs",
+    "emi_schedule",
+    "product_reviews",
+    "payment_transactions",
+    "loan_accounts",
+    "notifications",
+    "order_tracking",
+    "customer_verifications",
+    "aadhaar_verifications",
+    "pan_verifications",
+    "bank_verifications",
+    "mobile_verifications",
+    "autopay_mandates",
+    "checkout_sessions",
+    "support_tickets"
+  ],
+  "kycSuccessPayments": 1,
+  "duplicateTablesFound": 18,
+  "tablesMerged": 18
+}

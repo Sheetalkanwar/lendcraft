@@ -1,0 +1,259 @@
+:host {
+  display: block;
+}
+
+.lx-ap {
+  display: grid;
+  place-items: center;
+  padding: 1rem 0 2.5rem;
+  animation: lx-ap-in 360ms ease both;
+}
+
+@keyframes lx-ap-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.lx-ap__card {
+  width: min(100%, 46rem);
+  background: #fff;
+  border: 1px solid #e5e9f0;
+  border-radius: 1rem;
+  padding: 1.75rem 1.5rem 1.5rem;
+  box-shadow: 0 12px 32px rgba(13, 59, 62, 0.08);
+  display: grid;
+  gap: 1rem;
+}
+
+.lx-ap__header {
+  text-align: center;
+
+  h1 {
+    margin: 0;
+    color: #0d3b3e;
+    font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+    font-weight: 800;
+  }
+
+  p {
+    margin: 0.35rem 0 0;
+    color: #6b7280;
+  }
+}
+
+.lx-ap__section-title {
+  margin: 0 0 0.65rem;
+  color: #0d3b3e;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.lx-ap__alert,
+.lx-ap__info,
+.lx-ap__notice {
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.7rem;
+  font-weight: 600;
+}
+
+.lx-ap__alert {
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.lx-ap__info {
+  border: 1px solid #bbf7d0;
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.lx-ap__notice {
+  border: 1px solid #fde68a;
+  background: #fffbeb;
+  color: #92400e;
+
+  &--success {
+    border-color: #bbf7d0;
+    background: #f0fdf4;
+    color: #166534;
+  }
+}
+
+.lx-ap__lead {
+  margin: 0 0 0.85rem;
+  color: #6b7280;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.lx-ap__loading {
+  margin: 0;
+  color: #6b7280;
+  text-align: center;
+}
+
+.lx-ap__meta {
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.65rem 0.8rem;
+    border-radius: 0.7rem;
+    background: #f8fafc;
+    border: 1px solid #e5e9f0;
+  }
+
+  dt {
+    color: #6b7280;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+    color: #0d3b3e;
+    font-weight: 800;
+    text-align: right;
+
+    &.is-gold {
+      color: #2dd4bf;
+    }
+  }
+}
+
+.lx-ap__badge {
+  display: inline-flex;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 0.75rem;
+  font-weight: 800;
+
+  &.is-on {
+    background: #dcfce7;
+    color: #166534;
+  }
+
+  &.is-pending {
+    background: #dbeafe;
+    color: #1d4ed8;
+  }
+
+  &.is-fail {
+    background: #fee2e2;
+    color: #991b1b;
+  }
+}
+
+.lx-ap__options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+  margin-bottom: 0.9rem;
+}
+
+.lx-ap__option {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 0.8rem;
+  border: 1px solid #e5e9f0;
+  background: #f8fafc;
+  color: #0d3b3e;
+  font-weight: 700;
+  cursor: pointer;
+
+  &.is-selected {
+    border-color: #2dd4bf;
+    background: #fffbeb;
+  }
+
+  input {
+    accent-color: #0d3b3e;
+  }
+}
+
+.lx-ap__fields {
+  display: grid;
+  gap: 0.65rem;
+
+  label,
+  .lx-ap__readonly {
+    display: grid;
+    gap: 0.3rem;
+    padding: 0.7rem 0.85rem;
+    border-radius: 0.7rem;
+    border: 1px solid #e5e9f0;
+    background: #f8fafc;
+  }
+
+  span {
+    color: #6b7280;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  input {
+    border: 1px solid #dbe3ef;
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.6rem;
+    color: #0d3b3e;
+    font-weight: 600;
+    background: #fff;
+  }
+
+  strong {
+    color: #0d3b3e;
+    font-weight: 800;
+  }
+}
+
+.lx-ap__mandate {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.lx-ap__approve-link {
+  justify-self: stretch;
+  text-align: center;
+  text-decoration: none;
+}
+
+.lx-ap__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  justify-content: center;
+}
+
+@media (max-width: 639.98px) {
+  .lx-ap__card {
+    padding: 1.25rem 1rem 1.15rem;
+  }
+
+  .lx-ap__options {
+    grid-template-columns: 1fr;
+  }
+
+  .lx-ap__actions {
+    flex-direction: column;
+
+    .lx-btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+}

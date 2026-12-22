@@ -1,0 +1,27 @@
+@use '../variables' as *;
+
+:root {
+  /* Primary scale — Forest Teal */
+  --lx-primary-50: #f0fdfa;
+  --lx-primary-100: #ccfbf1;
+  --lx-primary-200: #99f6e4;
+  --lx-primary-300: #5eead4;
+  --lx-primary-400: #14b8a6;
+  --lx-primary-500: #{$lx-color-primary};
+  --lx-primary-600: #{$lx-color-primary-hover};
+  --lx-primary-700: #061e20;
+  --lx-primary-800: #041517;
+  --lx-primary-900: #020c0d;
+
+  /* Secondary scale — Fresh Mint */
+  --lx-secondary-50: #f0fdfa;
+  --lx-secondary-100: #ccfbf1;
+  --lx-secondary-200: #99f6e4;
+  --lx-secondary-300: #5eead4;
+  --lx-secondary-400: #{$lx-color-secondary};
+  --lx-secondary-500: #14b8a6;
+  --lx-secondary-600: #0d9488;
+  --lx-secondary-700: #0f766e;
+  --lx-secondary-800: #115e59;
+  --lx-secondary-900: #134e4a;
+}

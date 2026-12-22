@@ -1,0 +1,119 @@
+.profile-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-surface-border);
+  border-radius: var(--admin-radius);
+  box-shadow: var(--admin-shadow-sm);
+
+  h2 {
+    margin: 0.15rem 0 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0.25rem 0 0;
+    color: var(--admin-text-muted);
+    font-size: 0.8125rem;
+  }
+
+  .lock-hint {
+    margin-top: 0.5rem;
+    color: var(--admin-text-muted);
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+}
+
+.brand {
+  margin: 0 !important;
+  font-size: 0.72rem !important;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--admin-primary) !important;
+}
+
+.agent-id {
+  color: var(--admin-text) !important;
+  font-weight: 600;
+}
+
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.875rem;
+}
+
+.review-card {
+  border: 1px solid var(--admin-surface-border);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  background: var(--admin-surface);
+  box-shadow: var(--admin-shadow-sm);
+
+  h3 {
+    margin: 0 0 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  dl {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  dl > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.8125rem;
+  }
+
+  dt {
+    color: var(--admin-text-muted);
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+    word-break: break-word;
+  }
+
+  a {
+    color: var(--admin-primary);
+    font-weight: 650;
+  }
+}
+
+.review-card--wide {
+  grid-column: 1 / -1;
+}
+
+.empty-history {
+  margin: 0 0 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--admin-text-muted);
+}
+
+.reject-input {
+  width: 100%;
+  height: 2.5rem;
+  margin-top: 0.75rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--admin-surface-border);
+  border-radius: 8px;
+}
+
+@media (max-width: 900px) {
+  .review-grid {
+    grid-template-columns: 1fr;
+  }
+}

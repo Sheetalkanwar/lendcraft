@@ -1,0 +1,35 @@
+// Design tokens for LendCraft Admin — Forest Teal & Fresh Mint control room theme.
+:root {
+  // Brand
+  --admin-primary: #0d9488;
+  --admin-primary-hover: #0f766e;
+  --admin-primary-active: #115e59;
+  --admin-sidebar-bg: #082f32;
+  --admin-sidebar-bg-hover: #0d3b3e;
+  --admin-sidebar-border: #115e59;
+  --admin-sidebar-text: #ccfbf1;
+  --admin-sidebar-text-active: #ffffff;
+
+  // Surfaces
+  --admin-surface: #ffffff;
+  --admin-surface-alt: #f4fafa;
+  --admin-surface-border: #d9ecea;
+
+  // Text
+  --admin-text: #0f2426;
+  --admin-text-muted: #4b6769;
+
+  // Status
+  --admin-success: #16a34a;
+  --admin-warning: #d97706;
+  --admin-danger: #dc2626;
+  --admin-info: #0284c7;
+
+  // Layout
+  --admin-sidebar-width: 264px;
+  --admin-sidebar-width-collapsed: 72px;
+  --admin-topbar-height: 64px;
+  --admin-radius: 10px;
+  --admin-shadow-sm: 0 1px 2px 0 rgb(13 59 62 / 0.06);
+  --admin-shadow-md: 0 4px 12px -2px rgb(13 59 62 / 0.09);
+}

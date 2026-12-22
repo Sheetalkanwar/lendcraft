@@ -1,0 +1,20 @@
+[
+  {
+    "collection": "brands",
+    "id": "brand-apple",
+    "error": "E11000 duplicate key error collection: lendcraft.brands index: name_1 dup key: { name: \"Apple\" }",
+    "type": "WRITE_FAILED"
+  },
+  {
+    "collection": "brands",
+    "id": "brand-samsung",
+    "error": "E11000 duplicate key error collection: lendcraft.brands index: name_1 dup key: { name: \"Samsung\" }",
+    "type": "WRITE_FAILED"
+  },
+  {
+    "collection": "brands",
+    "id": "brand-sony",
+    "error": "E11000 duplicate key error collection: lendcraft.brands index: name_1 dup key: { name: \"Sony\" }",
+    "type": "WRITE_FAILED"
+  }
+]

@@ -1,0 +1,18 @@
+export {
+  registerBodySchema,
+  loginBodySchema,
+  dealerLoginBodySchema,
+  adminLoginBodySchema,
+  sendOtpBodySchema,
+  verifyOtpBodySchema,
+  forgotPasswordBodySchema,
+  adminForgotPasswordBodySchema,
+  resetPasswordBodySchema,
+  adminResetPasswordBodySchema,
+  adminVerifyResetOtpBodySchema,
+  changePasswordBodySchema,
+  completeRegistrationBodySchema,
+  exchangeWebHandoffBodySchema,
+  refreshTokenBodySchema,
+  logoutBodySchema,
+} from './auth.dto';
