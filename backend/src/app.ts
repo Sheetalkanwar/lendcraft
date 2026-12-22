@@ -85,6 +85,11 @@ export function createApp() {
           callback(null, true);
           return;
         }
+        // Portfolio Demo Mode: allow Vercel frontend deployments automatically.
+        if (env.DEMO_MODE && /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin)) {
+          callback(null, true);
+          return;
+        }
         // Dev: allow any localhost / 127.0.0.1 port (Expo often picks 8081/8082/…)
         if (
           env.NODE_ENV !== 'production' &&
@@ -131,6 +136,16 @@ export function createApp() {
   );
 
   setupSwagger(app);
+
+  app.get('/', (_req, res) => {
+    res.json({
+      success: true,
+      service: env.APP_NAME,
+      mode: env.DEMO_MODE ? 'demo' : env.NODE_ENV,
+      health: '/health',
+      apiPrefix: env.API_PREFIX,
+    });
+  });
 
   app.get('/health', (_req, res) => {
     res.json({

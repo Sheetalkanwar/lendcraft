@@ -5,7 +5,7 @@
 export const environment = {
   production: true,
   appName: 'LendCraft Admin',
-  apiBaseUrl: 'https://lendcraft-api.vercel.app',
+  apiBaseUrl: 'https://lendcraft-eight.vercel.app',
   apiPrefix: '/api/v1',
   enableDebug: false,
 };
