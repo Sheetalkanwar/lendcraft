@@ -10,21 +10,21 @@ A full-stack fintech and EMI commerce demo platform featuring a customer storefr
 | --- | --- | --- |
 | **Customer Storefront** | `customer-web/` | Angular 20, PrimeNG 20, Tailwind CSS v4 (Forest Teal & Fresh Mint theme) |
 | **Admin Portal** | `admin-web/` | Angular 20, PrimeNG 20, Tailwind CSS v4 |
-| **Backend API** | `backend/` | Express 5, TypeScript, MongoDB Atlas, JWT Auth, Swagger/OpenAPI |
+| **Backend API** | `backend/` | Express 5, TypeScript, PostgreSQL (Neon / Supabase Free) + In-Memory Demo Fallback, JWT Auth |
 
-## Free Deployment Guide (Vercel Hobby + MongoDB Atlas M0)
+## Free Deployment Guide (Vercel Hobby + Neon / Supabase Free Postgres)
 
-### 1. Free Database — MongoDB Atlas M0 (Free Forever)
-1. Go to [MongoDB Atlas](https://www.mongodb.com/atlas) and create a free **M0 Sandbox** cluster (no credit card required).
-2. Under **Network Access**, allow access from anywhere (`0.0.0.0/0`) so Vercel serverless functions can connect.
-3. Under **Database Access**, create a database user and copy your connection string (`MONGODB_URI`).
+### 1. Free Database — Neon Postgres (or Supabase Postgres)
+1. Create a free PostgreSQL database at [Neon](https://neon.tech) (also available 1-click inside Vercel Storage / Marketplace) or [Supabase](https://supabase.com) — no credit card required.
+2. Copy your PostgreSQL connection string (`DATABASE_URL`).
+   - *Note:* The backend automatically creates its `lendcraft_documents` JSONB table on first boot — no manual migrations required.
+   - *Zero-DB option:* If you leave `DATABASE_URL` blank, the API automatically falls back to its built-in in-memory demo store.
 
 ### 2. Deploy Backend (`backend/`) on Vercel
 1. In your Vercel dashboard, click **Add New → Project** and import this GitHub repository.
 2. Set **Root Directory** to `backend`.
 3. Add these Environment Variables (see `backend/.env.example`):
-   - `MONGODB_URI` — your MongoDB Atlas connection string
-   - `MONGODB_DB_NAME` — `lendcraft`
+   - `DATABASE_URL` — your free Neon or Supabase PostgreSQL connection string (optional in demo mode)
    - `JWT_ACCESS_SECRET` — any 32+ character random string
    - `JWT_REFRESH_SECRET` — any 32+ character random string
    - `DEMO_MODE` — `true`
@@ -39,16 +39,3 @@ A full-stack fintech and EMI commerce demo platform featuring a customer storefr
    - **Project 2:** Root Directory = `customer-web`
    - **Project 3:** Root Directory = `admin-web`
 3. Update `CORS_ORIGINS` on your backend Vercel project with the two live frontend URLs and redeploy.
-
-## Local Development
-
-```bash
-# Backend
-cd backend && npm install && npm run dev
-
-# Customer Web
-cd customer-web && npm install && npm start
-
-# Admin Web
-cd admin-web && npm install && npm start
-```

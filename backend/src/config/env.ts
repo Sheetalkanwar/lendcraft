@@ -27,7 +27,7 @@ if (process.env.NODE_ENV !== 'production' || isDemoMode) {
   process.env.RAZORPAY_KEY_SECRET ??= 'lendcraft_demo_razorpay_secret';
   process.env.PAYMENT_GATEWAY ??= 'cashfree';
   process.env.SUPABASE_SYNC_MODE ??= 'source';
-  process.env.DATA_PRIMARY ??= 'mongodb';
+  process.env.DATA_PRIMARY ??= 'postgres';
 
   const cashfreeConfigured =
     process.env.PAYMENT_GATEWAY === 'cashfree' &&
@@ -55,12 +55,12 @@ const envSchema = z.object({
   PORT: z.coerce.number().default(4000),
   APP_NAME: z.string().default('LendCraft API'),
   API_PREFIX: z.string().default('/api/v1'),
-  /** MongoDB Atlas Free M0 is the single source of truth. */
-  MONGODB_URI: z
-    .string()
-    .trim()
-    .min(1, 'MONGODB_URI is required — set your free MongoDB Atlas connection string'),
-  MONGODB_DB_NAME: z.string().optional().default('lendcraft'),
+  /**
+   * Optional PostgreSQL connection string (Neon Free, Supabase Free, or Vercel Postgres).
+   * When omitted in DEMO_MODE, falls back to built-in in-memory demo storage.
+   */
+  DATABASE_URL: z.string().optional().default(''),
+  DIRECT_URL: z.string().optional().default(''),
   JWT_ACCESS_SECRET: z.string().min(16),
   JWT_REFRESH_SECRET: z.string().min(16),
   JWT_ACCESS_EXPIRES_IN: z.string().default('15m'),
@@ -163,13 +163,6 @@ if (!parsed.success) {
 
 export const env = parsed.data;
 
-if (!env.MONGODB_URI?.trim()) {
-  console.error(
-    '[BOOT-FAIL] MONGODB_URI is not configured. Set MONGODB_URI (MongoDB Atlas Free M0) in .env and restart.',
-  );
-  process.exit(1);
-}
-
 if (!env.DEMO_MODE && env.PAYMENT_GATEWAY === 'cashfree' && (!env.CASHFREE_APP_ID || !env.CASHFREE_SECRET_KEY)) {
   console.error(
     '[BOOT-FAIL] PAYMENT_GATEWAY=cashfree but CASHFREE_APP_ID / CASHFREE_SECRET_KEY are not set.',
@@ -178,7 +171,8 @@ if (!env.DEMO_MODE && env.PAYMENT_GATEWAY === 'cashfree' && (!env.CASHFREE_APP_I
 }
 
 if (env.DEMO_MODE) {
-  console.log('[DEMO_MODE] Running LendCraft API in portfolio demo mode (mocked payments, OTP echo, bypassed KYC).');
+  const storageMode = env.DATABASE_URL?.trim() ? 'PostgreSQL (JSONB)' : 'In-Memory Demo Store';
+  console.log(`[DEMO_MODE] LendCraft API running in portfolio demo mode using ${storageMode}.`);
 } else if (env.NODE_ENV === 'production') {
   if (env.OTP_DEV_ECHO) {
     console.error('[SECURITY] OTP_DEV_ECHO must be false in production — forcing off');
