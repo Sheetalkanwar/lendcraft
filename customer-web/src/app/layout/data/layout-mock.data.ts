@@ -9,12 +9,12 @@ import {
 /** Local mock data for the application shell (no APIs). */
 export const LAYOUT_COMPANY = {
   name: 'LendCraft',
-  legalName: 'Lendcraft India Private Limited',
-  tagline: 'Unlock Your Financial Freedom',
+  legalName: 'LendCraft Financial Technologies (Demo)',
+  tagline: 'Smart EMI. Crafted For You.',
   logoSrc: 'assets/images/lendcraft-logo.svg',
-  logoAlt: 'LendCraft — Unlock Your Financial Freedom',
+  logoAlt: 'LendCraft — Smart EMI. Crafted For You.',
   description:
-    'LendCraft is a premium FinTech shopping experience that helps you buy what you need with flexible EMI plans — clear pricing, transparent tenure, and a polished checkout journey. LendCraft is a brand of Lendcraft India Private Limited.',
+    'LendCraft is a modern FinTech EMI shopping demo that helps you buy what you need with flexible EMI plans — clear pricing, transparent tenure, and a seamless checkout journey.',
   email: 'hello@lendcraft.com',
   phone: '+91 1800 123 4567',
   address: 'Financial District, Bengaluru, India',
